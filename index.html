@@ -1,0 +1,1878 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="حساب‌یار طلا؛ مدیریت حرفه‌ای طلافروشی">
+<title>حساب‌یار طلا | مدیریت طلافروشی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0d;--panel:#111318;--panel2:#171a21;--line:#272b34;--gold:#d8b15b;--gold2:#f2d58c;--muted:#9297a3;--text:#f4f1e9;--green:#51c69a;--red:#ed7777;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% -15%,#302616 0,transparent 34%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+.side{background:#0d0f13;border-left:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 26px}
+.brandmark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f3d88f,#a97827);display:grid;place-items:center;color:#16120a;font-weight:900;font-size:24px;box-shadow:0 6px 24px #d8b15b30}
+.brand b{font-size:17px}
+.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.navlabel{color:#696f7b;font-size:10px;padding:12px 12px 8px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#aeb2bc;text-align:right;padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center;transition:.2s}
+.nav button .ico{width:22px;text-align:center;color:var(--gold);font-size:17px}
+.nav button.active,.nav button:hover{background:linear-gradient(90deg,#d8b15b20,#d8b15b08);color:var(--gold2);box-shadow:inset -2px 0 var(--gold)}
+.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px 0;color:var(--muted);font-size:11px;line-height:2}
+.main{min-width:0;padding:24px clamp(14px,3vw,38px) 42px;max-width:1600px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
+.eyebrow{font-size:11px;color:var(--gold);letter-spacing:.3px}
+.topbar h1{font-size:23px;margin:4px 0 0;font-weight:800}
+.topright{display:flex;align-items:center;gap:10px}
+.clock{background:var(--panel);border:1px solid var(--line);padding:9px 13px;border-radius:12px;text-align:left;min-width:145px}
+.clock strong{display:block;color:var(--gold2);font-size:15px;direction:ltr}
+.clock small{color:var(--muted);font-size:10px}
+.iconbtn{background:var(--panel);border:1px solid var(--line);color:var(--gold);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;transition:.2s}
+.iconbtn:hover{border-color:var(--gold);background:#1a1d24}
+.page{display:none}
+.page.active{display:block}
+.grid{display:grid;gap:14px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.stat,.panel,.pricecard{background:linear-gradient(145deg,#15181e,#101217);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}
+.stat{position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;background:#d8b15b0c;left:-18px;top:-20px}
+.stat .slabel{color:var(--muted);font-size:11px}
+.stat .svalue{font-size:clamp(17px,2vw,24px);font-weight:800;margin:10px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .sfoot{font-size:10px;color:#777e8a}
+.goldtext{color:var(--gold2)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px;flex-wrap:wrap}
+.sectionhead h2{font-size:15px;margin:0;font-weight:700}
+.sectionhead p{font-size:10px;color:var(--muted);margin:4px 0 0}
+.prices{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pricecard{padding:11px 13px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;justify-content:space-between;border-radius:14px;position:relative;overflow:hidden}
+.pricecard::before{content:"";position:absolute;right:0;top:18%;bottom:18%;width:2px;background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:.55}
+.pricecard:hover{border-color:#725c32;transform:translateY(-2px);background:linear-gradient(145deg,#1a1e26,#12151b)}
+.pricecard .ptop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;gap:6px}
+.ptop-right{display:flex;align-items:center;gap:6px;min-width:0}
+.ptop-right span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picon{color:var(--gold);font-size:12px;width:22px;height:22px;border-radius:7px;background:#d8b15b14;display:grid;place-items:center;flex-shrink:0}
+.chg{font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px;direction:ltr;white-space:nowrap;background:#1b1f28;color:var(--muted)}
+.chg.up{background:#51c69a1c;color:#6be0b3;border:1px solid #2a5e4b}
+.chg.down{background:#ed77771c;color:#ff9494;border:1px solid #6b2e35}
+.pricecard .pbody{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:8px}
+.pricecard strong{display:block;font-size:14.5px;color:var(--gold2);margin:0;direction:ltr;text-align:right;white-space:nowrap;letter-spacing:.2px}
+.pricecard small{color:#7d8490;font-size:10px;white-space:nowrap}
+.pricecard.usdcard{border-color:#26463b;background:linear-gradient(145deg,#121f1c,#0f1315)}
+.pricecard.usdcard::before{background:linear-gradient(180deg,transparent,var(--green),transparent)}
+.pricecard.usdcard .picon{color:var(--green);background:#51c69a18}
+.pricecard.usdcard strong{color:#7be3ba}
+.pricecard.ozcard{border-color:#3a4b6b;background:linear-gradient(145deg,#131b2b,#0e121a)}
+.pricecard.ozcard::before{background:linear-gradient(180deg,transparent,#7cb2ff,transparent)}
+.pricecard.ozcard .picon{color:#7cb2ff;background:#7cb2ff18}
+.pricecard.ozcard strong{color:#9ec6ff}
+.pricecard.cryptocard{border-color:#4b3a6b;background:linear-gradient(145deg,#1a1429,#100e18)}
+.pricecard.cryptocard::before{background:linear-gradient(180deg,transparent,#b48cff,transparent)}
+.pricecard.cryptocard .picon{color:#c4a6ff;background:#b48cff18}
+.pricecard.cryptocard strong{color:#d5c0ff}
+.sigpanel{margin-top:14px}
+.sighead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sigpill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:30px;font-size:11px;font-weight:700;border:1px solid var(--line);background:#171a21;color:var(--gold2)}
+.sigpill.buy{border-color:#2d634f;background:#51c69a18;color:#7be3ba}
+.sigpill.sell{border-color:#693238;background:#ed77771a;color:#f5a3a3}
+.sigpill.hold{border-color:#6f592d;background:#d8b15b18;color:var(--gold2)}
+.siggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sigbox{background:#0c0e13;border:1px solid #242934;border-radius:12px;padding:11px 12px}
+.sigbox span{display:block;font-size:10px;color:var(--muted)}
+.sigbox b{display:block;font-size:14px;margin-top:4px;direction:ltr;text-align:right;color:var(--text)}
+.sigreasons{margin:10px 0 0;padding:0 16px 0 0;display:grid;gap:5px;font-size:11px;color:#c3c7d1;line-height:1.8}
+.row2{grid-template-columns:1.15fr .85fr}
+.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.panelhead h3{margin:0;font-size:14px}
+.panelhead small{color:var(--muted);font-size:10px}
+.btn{border:1px solid #6f592d;background:linear-gradient(135deg,#d9b45f,#b88935);color:#17130a;border-radius:11px;padding:10px 15px;font-weight:800;font-size:12px;transition:.15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:#1b1e25;border-color:var(--line);color:var(--text)}
+.btn.danger{background:#381c20;color:#ffaaaa;border-color:#603037}
+.btn.sm{padding:6px 10px;font-size:11px}
+.muted{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:26px 8px;font-size:12px}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:right;padding:12px 9px;border-bottom:1px solid #252932;font-size:11px;white-space:nowrap}
+th{color:#9298a4;font-weight:500}
+td{color:#e4e1d9}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:30px;font-size:10px;background:#d8b15b18;color:var(--gold2)}
+.badge.sell{background:#ed77771a;color:#f19a9a}
+.badge.buy{background:#51c69a18;color:#70d7ae}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:grid;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;color:#aeb3bd;display:flex;justify-content:space-between;align-items:center}
+.field input,.field select,.field textarea{width:100%;min-width:0;background:#0b0d11;border:1px solid #303540;color:var(--text);border-radius:11px;padding:11px 12px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b15b15}
+.field select option{background:#171a21}
+.formactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.resultbox{border:1px solid #725c32;background:linear-gradient(135deg,#d8b15b18,#d8b15b05);border-radius:15px;padding:16px;margin-top:14px}
+.resultbox small{color:var(--muted)}
+.resultbox strong{display:block;color:var(--gold2);font-size:24px;margin-top:7px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.tab{background:#15181e;color:#aeb2bc;border:1px solid var(--line);padding:8px 13px;border-radius:10px;font-size:11px;transition:.15s}
+.tab.active{border-color:#9b7938;color:var(--gold2);background:#d8b15b17}
+.notice{border:1px solid #66512c;background:#d8b15b10;color:#d9c18c;border-radius:12px;padding:11px 13px;font-size:11px;line-height:1.9;margin-bottom:14px}
+.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:6px}
+.statusdot.off{background:var(--red)}
+.quickactions{display:flex;gap:8px;flex-wrap:wrap}
+.quickactions button{flex:1;min-width:100px}
+.presetbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{background:#181c24;border:1px solid #2e3440;color:#c7ccd6;padding:4px 9px;border-radius:8px;font-size:10px;transition:.15s}
+.chip:hover,.chip.active{border-color:var(--gold);color:var(--gold2);background:#d8b15b18}
+.breakdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed #473c25}
+.bitem{background:#0b0d11aa;padding:8px 10px;border-radius:10px;border:1px solid #252932}
+.bitem span{display:block;font-size:10px;color:var(--muted)}
+.bitem b{display:block;font-size:12px;color:var(--text);margin-top:3px}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filterbar input,.filterbar select{background:#0b0d11;border:1px solid #303540;color:var(--text);border-radius:10px;padding:8px 11px;font-size:11px;outline:none}
+.filterbar input{flex:1;min-width:170px}
+.filterbar input:focus,.filterbar select:focus{border-color:var(--gold)}
+.jalali-picker{display:grid;grid-template-columns:1fr 1.3fr 1.1fr;gap:6px}
+.modal{position:fixed;inset:0;background:#000000b5;backdrop-filter:blur(5px);display:none;place-items:center;padding:16px;z-index:30}
+.modal.open{display:grid}
+.modalbox{background:var(--panel);border:1px solid #59492a;border-radius:18px;padding:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+@media(max-width:1000px){.app{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.prices{grid-template-columns:repeat(2,1fr)}.siggrid{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}.breakdown-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.app{display:block}.siggrid{grid-template-columns:repeat(2,1fr)}.side{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:7px 7px calc(7px + env(safe-area-inset-bottom));border-left:0;border-top:1px solid var(--line);background:#0c0e12f5;backdrop-filter:blur(15px)}.brand,.navlabel,.sidefoot{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{flex:1;display:flex;flex-direction:column;gap:2px;padding:7px 2px;font-size:9px;text-align:center}.nav button .ico{font-size:17px}.main{padding:17px 12px 95px}.topbar{align-items:flex-start;margin-bottom:18px}.topbar h1{font-size:19px}.clock{min-width:115px;padding:7px 9px}.clock strong{font-size:13px}.stats{gap:9px}.stat{padding:13px}.stat .svalue{font-size:17px}.prices{grid-template-columns:repeat(2,1fr);gap:8px}.pricecard{padding:10px 11px}.pricecard strong{font-size:13.5px}.pricecard .pbody{flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px}.formgrid,.twocol{grid-template-columns:1fr}.field.full{grid-column:auto}.sectionhead{margin-top:18px}.panel{padding:13px}.topright{gap:6px}.iconbtn{width:36px;height:36px}}
+</style>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حساب‌یار طلا">
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="brandmark">ح</div><div><b>حساب‌یار طلا</b><small>سامانه مدیریت طلافروشی</small></div></div>
+ <div class="navlabel">مدیریت اصلی</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">◈</span>داشبورد</button>
+  <button data-page="calculator"><span class="ico">⌗</span>ماشین‌حساب</button>
+  <button data-page="transactions"><span class="ico">⇄</span>معاملات</button>
+  <button data-page="inventory"><span class="ico">◇</span>موجودی</button>
+  <button data-page="customers"><span class="ico">♙</span>مشتریان</button>
+  <button data-page="reports"><span class="ico">▥</span>گزارش‌ها</button>
+  <button data-page="settings"><span class="ico">⚙</span>تنظیمات</button>
+ </nav>
+ <div class="sidefoot">نسخه حرفه‌ای · ذخیره‌سازی محلی<br>نرخ‌های آنلاین و محاسبات بازار</div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div><div class="eyebrow">GOLD SHOP MANAGEMENT</div><h1 id="pageTitle">داشبورد مدیریتی</h1></div>
+  <div class="topright">
+   <div class="clock"><strong id="clock">--:--:--</strong><small id="date">در حال بارگذاری تاریخ…</small></div>
+   <button class="iconbtn" title="به‌روزرسانی قیمت‌ها" onclick="fetchPrices(true)">↻</button>
+  </div>
+ </header>
+
+ <section class="page active" id="page-dashboard">
+  <div class="grid stats">
+   <div class="stat"><div class="slabel">ارزش تقریبی موجودی طلا و سکه</div><div class="svalue goldtext" id="dashStock">۰ تومان</div><div class="sfoot">بر اساس نرخ آنلاین و وزن/تعداد موجودی</div></div>
+   <div class="stat"><div class="slabel">جمع فروش ثبت‌شده</div><div class="svalue green" id="dashSales">۰ تومان</div><div class="sfoot">از ابتدای استفاده از برنامه</div></div>
+   <div class="stat"><div class="slabel">جمع خرید ثبت‌شده</div><div class="svalue" id="dashBuys">۰ تومان</div><div class="sfoot">از ابتدای استفاده از برنامه</div></div>
+   <div class="stat"><div class="slabel">تعداد مشتریان</div><div class="svalue" id="dashCustomers">۰</div><div class="sfoot">مشتریان ذخیره‌شده</div></div>
+  </div>
+  <div class="sectionhead"><div><h2>تابلوی نرخ بازار</h2><p>با کلیک روی هر کارت، نرخ مستقیم به ماشین‌حساب منتقل می‌شود</p></div><span class="badge" id="priceStatus"><span class="statusdot off"></span>در انتظار دریافت</span></div>
+  <div class="grid prices" id="priceGrid">
+   <div class="pricecard" onclick="quickCalcFromCard('jewelry','18')"><div class="ptop"><div class="ptop-right"><span class="picon">✦</span><span>طلای ۱۸ عیار</span></div><span class="chg" id="chg-gold-18k">—</span></div><div class="pbody"><strong id="price-gold-18k">—</strong><small>هر گرم</small></div></div>
+   <div class="pricecard" onclick="quickCalcFromCard('jewelry','24')"><div class="ptop"><div class="ptop-right"><span class="picon">✧</span><span>طلای ۲۴ عیار</span></div><span class="chg" id="chg-gold-24k">—</span></div><div class="pbody"><strong id="price-gold-24k">—</strong><small>هر گرم</small></div></div>
+   <div class="pricecard" onclick="quickCalcFromCard('melted','mesghal')"><div class="ptop"><div class="ptop-right"><span class="picon">◈</span><span>مظنه تهران</span></div><span class="chg" id="chg-gold-mesghal">—</span></div><div class="pbody"><strong id="price-gold-mesghal">—</strong><small>هر مثقال</small></div></div>
+   <div class="pricecard ozcard" onclick="quickCalcFromCard('ounce','xau')"><div class="ptop"><div class="ptop-right"><span class="picon">⛁</span><span>انس جهانی</span></div><span class="chg" id="chg-xau-usd">—</span></div><div class="pbody"><strong id="price-xau-usd">—</strong><small>دلار / اونس</small></div></div>
+   <div class="pricecard" onclick="quickCalcFromCard('coin','coin-emami')"><div class="ptop"><div class="ptop-right"><span class="picon">◎</span><span>سکه امامی</span></div><span class="chg" id="chg-coin-emami">—</span></div><div class="pbody"><strong id="price-coin-emami">—</strong><small>هر قطعه</small></div></div>
+   <div class="pricecard" onclick="quickCalcFromCard('coin','coin-bahar-azadi')"><div class="ptop"><div class="ptop-right"><span class="picon">◎</span><span>بهار آزادی</span></div><span class="chg" id="chg-coin-bahar-azadi">—</span></div><div class="pbody"><strong id="price-coin-bahar-azadi">—</strong><small>هر قطعه</small></div></div>
+   <div class="pricecard" onclick="quickCalcFromCard('coin','coin-half')"><div class="ptop"><div class="ptop-right"><span class="picon">◌</span><span>نیم سکه</span></div><span class="chg" id="chg-coin-half">—</span></div><div class="pbody"><strong id="price-coin-half">—</strong><small>هر قطعه</small></div></div>
+   <div class="pricecard" onclick="quickCalcFromCard('coin','coin-quarter')"><div class="ptop"><div class="ptop-right"><span class="picon">◌</span><span>ربع سکه</span></div><span class="chg" id="chg-coin-quarter">—</span></div><div class="pbody"><strong id="price-coin-quarter">—</strong><small>هر قطعه</small></div></div>
+   <div class="pricecard" onclick="quickCalcFromCard('coin','coin-gram')"><div class="ptop"><div class="ptop-right"><span class="picon">◌</span><span>سکه گرمی</span></div><span class="chg" id="chg-coin-gram">—</span></div><div class="pbody"><strong id="price-coin-gram">—</strong><small>هر قطعه</small></div></div>
+   <div class="pricecard" onclick="quickCalcFromCard('melted','18')"><div class="ptop"><div class="ptop-right"><span class="picon">◉</span><span>آب‌شده نقدی</span></div><span class="chg" id="chg-melted-gram">—</span></div><div class="pbody"><strong id="price-melted-gram">—</strong><small>هر گرم ۱۸</small></div></div>
+   <div class="pricecard usdcard" onclick="quickCalcFromCard('currency','usd')"><div class="ptop"><div class="ptop-right"><span class="picon">$</span><span>دلار آزاد</span></div><span class="chg" id="chg-usd">—</span></div><div class="pbody"><strong id="price-usd">—</strong><small>هر دلار</small></div></div>
+   <div class="pricecard ozcard" onclick="go('calculator');setCalcType('ounce')"><div class="ptop"><div class="ptop-right"><span class="picon">≈</span><span>ذاتی انس</span></div><span class="chg" id="chg-ounce-toman">—</span></div><div class="pbody"><strong id="price-ounce-toman">—</strong><small>تومان / اونس</small></div></div>
+   <div class="pricecard cryptocard" onclick="quickCalcFromCard('crypto','btc')"><div class="ptop"><div class="ptop-right"><span class="picon">₿</span><span>بیت‌کوین</span></div><span class="chg" id="chg-btc">—</span></div><div class="pbody"><strong id="price-btc">—</strong><small>دلار ($)</small></div></div>
+   <div class="pricecard cryptocard" onclick="quickCalcFromCard('crypto','eth')"><div class="ptop"><div class="ptop-right"><span class="picon">Ξ</span><span>اتریوم</span></div><span class="chg" id="chg-eth">—</span></div><div class="pbody"><strong id="price-eth">—</strong><small>دلار ($)</small></div></div>
+   <div class="pricecard cryptocard" onclick="quickCalcFromCard('crypto','usdt')"><div class="ptop"><div class="ptop-right"><span class="picon">₮</span><span>تتر</span></div><span class="chg" id="chg-usdt">—</span></div><div class="pbody"><strong id="price-usdt">—</strong><small>تومان</small></div></div>
+   <div class="pricecard cryptocard" onclick="go('calculator');setCalcType('crypto')"><div class="ptop"><div class="ptop-right"><span class="picon">₿</span><span>بیت‌کوین</span></div><span class="chg" id="chg-btc-toman">تومان</span></div><div class="pbody"><strong id="price-btc-toman">—</strong><small>معادل ریالی</small></div></div>
+  </div>
+  <div class="muted" style="font-size:10px;margin-top:9px" id="priceUpdated">زمان آخرین دریافت: هنوز دریافت نشده است</div>
+
+  <div class="panel sigpanel" id="goldSignalPanel">
+   <div class="sighead">
+    <div><h3>سیگنال هوشمند طلا و بازار تهران</h3><small>تحلیل تطبیقی انس جهانی، دلار آزاد، مظنه و حباب سکه</small></div>
+    <span class="sigpill hold" id="sigBadge">در انتظار نرخ‌ها</span>
+   </div>
+   <div class="siggrid">
+    <div class="sigbox"><span>مظنه رسمی هر گرم (معادل ۱۸)</span><b id="sigMazannehPerGram">—</b></div>
+    <div class="sigbox"><span>نرخ ذاتی ۱۸ عیار از انس و دلار</span><b id="sigIntrinsic18">—</b></div>
+    <div class="sigbox"><span>اختلاف بازار با نرخ ذاتی</span><b id="sigSpread">—</b></div>
+    <div class="sigbox"><span>حباب تخمینی سکه امامی</span><b id="sigCoinBubble">—</b></div>
+   </div>
+   <ul class="sigreasons" id="sigReasons"><li>پس از دریافت نرخ‌های آنلاین، وضعیت روند و سیگنال تحلیلی محاسبه می‌شود.</li></ul>
+   <p class="muted" style="font-size:10px;margin:10px 0 0">هشدار: این سیگنال یک تحلیل کمّی خودکار بر اساس اختلاف نرخ‌ها و حباب بازار است و توصیه قطعی سرمایه‌گذاری محسوب نمی‌شود.</p>
+  </div>
+
+  <div class="grid row2" style="margin-top:20px">
+   <div class="panel"><div class="panelhead"><h3>آخرین معاملات</h3><button class="btn secondary sm" onclick="go('transactions')">همه معاملات</button></div><div id="recentTrades" class="empty">هنوز معامله‌ای ثبت نشده است.</div></div>
+   <div class="panel"><div class="panelhead"><h3>دسترسی سریع</h3><small>عملیات پرکاربرد</small></div><div class="quickactions"><button class="btn" onclick="go('calculator')">محاسبه قیمت</button><button class="btn secondary" onclick="go('transactions')">ثبت معامله</button><button class="btn secondary" onclick="go('inventory')">ثبت موجودی</button></div><div class="notice" style="margin:15px 0 0">قیمت‌های آنلاین هر ۱۰ دقیقه به‌روزرسانی می‌شوند. در زمان قطعی اینترنت، آخرین قیمت ذخیره‌شده نمایش داده می‌شود.</div></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-calculator">
+  <div class="tabs" id="calcTabs">
+   <button class="tab active" data-ctype="jewelry" onclick="setCalcType('jewelry')">✦ زیورآلات ساخته‌شده</button>
+   <button class="tab" data-ctype="melted" onclick="setCalcType('melted')">◉ طلای آب‌شده / مظنه</button>
+   <button class="tab" data-ctype="used" onclick="setCalcType('used')">↺ طلای دست‌دوم</button>
+   <button class="tab" data-ctype="coin" onclick="setCalcType('coin')">◎ سکه</button>
+   <button class="tab" data-ctype="currency" onclick="setCalcType('currency')">$ دلار و ارز</button>
+   <button class="tab" data-ctype="ounce" onclick="setCalcType('ounce')">⛁ انس جهانی</button>
+   <button class="tab" data-ctype="crypto" onclick="setCalcType('crypto')">₿ ارز دیجیتال</button>
+  </div>
+  <div class="panel">
+   <div class="panelhead"><h3 id="calcTitle">محاسبه زیورآلات ساخته‌شده</h3><small id="calcLiveRateBadge">نرخ مرجع ۱۸ عیار: —</small></div>
+   <input type="hidden" id="calcType" value="jewelry">
+   <div class="formgrid">
+    <div class="field" id="karatWrap">
+     <label>عیار طلا</label>
+     <select id="calcKarat"><option value="18">۱۸ عیار (۷۵۰)</option><option value="21">۲۱ عیار (۸۷۵)</option><option value="24">۲۴ عیار (۹۹۹)</option><option value="custom">عیار دلخواه (سوت عیار)</option></select>
+    </div>
+    <div class="field" id="customKaratWrap" style="display:none">
+     <label>عیار عددی (مثلاً 750 یا 740)</label>
+     <input id="customKarat" inputmode="decimal" value="750" placeholder="مثلاً 750">
+    </div>
+    <div class="field" id="coinWrap" style="display:none">
+     <label>نوع سکه</label>
+     <select id="coinType"><option value="coin-emami">تمام امامی</option><option value="coin-bahar-azadi">تمام بهار آزادی</option><option value="coin-half">نیم سکه</option><option value="coin-quarter">ربع سکه</option><option value="coin-gram">سکه گرمی</option></select>
+    </div>
+    <div class="field" id="cryptoWrap" style="display:none">
+     <label>انتخاب ارز دیجیتال</label>
+     <select id="cryptoType"><option value="btc">بیت‌کوین (BTC - دلار)</option><option value="eth">اتریوم (ETH - دلار)</option><option value="usdt">تتر (USDT - تومان)</option></select>
+    </div>
+    <div class="field">
+     <label><span id="weightLbl">وزن طلا</span><span class="muted" id="weightEquivHint"></span></label>
+     <input id="calcWeight" inputmode="decimal" value="1" placeholder="مثلاً 4.250">
+     <div class="presetbar" id="weightPresets">
+      <button type="button" class="chip" onclick="setCalcWeight(1)">۱</button>
+      <button type="button" class="chip" onclick="setCalcWeight(2)">۲</button>
+      <button type="button" class="chip" onclick="setCalcWeight(3)">۳</button>
+      <button type="button" class="chip" onclick="setCalcWeight(5)">۵</button>
+      <button type="button" class="chip" onclick="setCalcWeight(10)">۱۰</button>
+      <button type="button" class="chip" onclick="setCalcWeight(4.608)">۱ مثقال (۴.۶۰۸)</button>
+     </div>
+    </div>
+    <div class="field" id="unitWrap">
+     <label>واحد وزن</label>
+     <select id="calcUnit"><option value="g">گرم</option><option value="sot">سوت (هزارم گرم)</option><option value="mesghal">مثقال (۴.۶۰۸ گرم)</option><option value="kg">کیلوگرم</option><option value="piece" style="display:none">عدد / قطعه</option></select>
+    </div>
+    <div class="field" id="priceWrap">
+     <label><span id="priceLbl">قیمت پایه هر گرم (تومان)</span><button type="button" class="chip" onclick="resetCalcPrice()">استفاده از نرخ آنلاین</button></label>
+     <input id="calcPrice" inputmode="decimal" placeholder="خودکار از تابلوی نرخ">
+    </div>
+    <div class="field" id="wageWrap">
+     <label>اجرت ساخت (درصد)</label>
+     <input id="calcWage" inputmode="decimal" value="12">
+     <div class="presetbar">
+      <button type="button" class="chip" onclick="setFieldVal('calcWage',0)">۰٪</button>
+      <button type="button" class="chip" onclick="setFieldVal('calcWage',7)">۷٪</button>
+      <button type="button" class="chip" onclick="setFieldVal('calcWage',10)">۱۰٪</button>
+      <button type="button" class="chip" onclick="setFieldVal('calcWage',12)">۱۲٪</button>
+      <button type="button" class="chip" onclick="setFieldVal('calcWage',15)">۱۵٪</button>
+      <button type="button" class="chip" onclick="setFieldVal('calcWage',18)">۱۸٪</button>
+     </div>
+    </div>
+    <div class="field" id="profitWrap">
+     <label>سود فروشنده (درصد)</label>
+     <input id="calcProfit" inputmode="decimal" value="7">
+     <div class="presetbar">
+      <button type="button" class="chip" onclick="setFieldVal('calcProfit',0)">۰٪</button>
+      <button type="button" class="chip" onclick="setFieldVal('calcProfit',3)">۳٪</button>
+      <button type="button" class="chip" onclick="setFieldVal('calcProfit',5)">۵٪</button>
+      <button type="button" class="chip" onclick="setFieldVal('calcProfit',7)">۷٪</button>
+     </div>
+    </div>
+    <div class="field" id="taxWrap">
+     <label>مالیات بر ارزش افزوده اجرت و سود (درصد)</label>
+     <input id="calcTax" inputmode="decimal" value="9">
+     <div class="presetbar">
+      <button type="button" class="chip" onclick="setFieldVal('calcTax',0)">۰٪</button>
+      <button type="button" class="chip" onclick="setFieldVal('calcTax',9)">۹٪</button>
+      <button type="button" class="chip" onclick="setFieldVal('calcTax',10)">۱۰٪</button>
+     </div>
+    </div>
+    <div class="field full"><label>شرح کالا / یادداشت فاکتور (اختیاری)</label><input id="calcNote" placeholder="مثلاً دستبند کارتیه ۱۸ عیار"></div>
+   </div>
+   <div class="resultbox">
+    <small id="calcResultLabel">مبلغ نهایی قابل پرداخت</small>
+    <strong id="calcResult">۰ تومان</strong>
+    <small id="calcBreakdown">وزن معادل: ۱ گرم · قیمت پایه: —</small>
+    <div class="breakdown-grid">
+     <div class="bitem"><span>ارزش اصل طلا / سکه</span><b id="bdBase">۰ تومان</b></div>
+     <div class="bitem"><span>مبلغ اجرت ساخت</span><b id="bdWage">۰ تومان</b></div>
+     <div class="bitem"><span>مبلغ سود فروشنده</span><b id="bdProfit">۰ تومان</b></div>
+     <div class="bitem"><span>مالیات اجرت و سود</span><b id="bdTax">۰ تومان</b></div>
+    </div>
+   </div>
+   <div class="formactions">
+    <button class="btn" onclick="sendCalcToTrade('sell')">ثبت به‌عنوان فروش</button>
+    <button class="btn secondary" onclick="sendCalcToTrade('buy')">ثبت به‌عنوان خرید</button>
+    <button class="btn secondary" onclick="copyCalcResult()">کپی خلاصه محاسبه</button>
+    <button class="btn secondary" onclick="clearCalc()">پاک کردن</button>
+   </div>
+  </div>
+  <div class="twocol" style="margin-top:14px">
+   <div class="panel"><div class="panelhead"><h3>مبدل سریع وزن طلا</h3><small>گرم، سوت، مثقال و کیلوگرم</small></div><div class="twocol"><div class="field"><label>مقدار</label><input id="convertWeight" inputmode="decimal" value="1" oninput="convertWeightNow()"></div><div class="field"><label>واحد ورودی</label><select id="convertUnit" onchange="convertWeightNow()"><option value="g">گرم</option><option value="sot">سوت</option><option value="mesghal">مثقال (۴.۶۰۸ گرم)</option><option value="oz">انس تروا (۳۱.۱۰۳۵ گرم)</option><option value="kg">کیلوگرم</option></select></div></div><div class="resultbox"><strong id="convertResult" style="font-size:14px">۱ گرم = ۱٬۰۰۰ سوت = ۰.۲۱۷ مثقال</strong></div></div>
+   <div class="panel"><div class="panelhead"><h3>مبدل سریع دلار ↔ تومان</h3><small id="usdConvRateHint">بر اساس نرخ آنلاین دلار</small></div><div class="twocol"><div class="field"><label>مبلغ</label><input id="convertCurrencyAmt" inputmode="decimal" value="100" oninput="convertCurrencyNow()"></div><div class="field"><label>تبدیل از</label><select id="convertCurrencyDir" onchange="convertCurrencyNow()"><option value="usd2toman">دلار به تومان</option><option value="toman2usd">تومان به دلار</option></select></div></div><div class="resultbox"><strong id="convertCurrencyResult" style="font-size:15px">—</strong></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-transactions">
+  <div class="panel">
+   <div class="panelhead"><h3 id="tradeFormTitle">ثبت معامله جدید</h3><small>تاریخ به صورت خودکار شمسی ثبت می‌شود</small></div>
+   <input type="hidden" id="tradeEditId" value="">
+   <div class="formgrid">
+    <div class="field"><label>نوع معامله</label><select id="tradeSide"><option value="sell">فروش</option><option value="buy">خرید</option></select></div>
+    <div class="field"><label>دسته کالا</label><select id="tradeType" onchange="onTradeTypeChange()"><option value="jewelry">زیورآلات</option><option value="melted">آب‌شده</option><option value="used">دست‌دوم</option><option value="coin">سکه</option><option value="currency">دلار / ارز</option></select></div>
+    <div class="field"><label>شرح / نام کالا</label><input id="tradeName" placeholder="مثلاً انگشتر ۱۸ عیار"></div>
+    <div class="field"><label>مشتری</label><select id="tradeCustomer"><option value="">بدون انتخاب مشتری</option></select></div>
+    <div class="field"><label>وزن یا تعداد</label><input id="tradeWeight" inputmode="decimal" value="1"></div>
+    <div class="field"><label>واحد</label><select id="tradeUnit"><option value="g">گرم</option><option value="sot">سوت</option><option value="mesghal">مثقال</option><option value="kg">کیلوگرم</option><option value="piece">عدد / قطعه</option><option value="usd">دلار ($)</option></select></div>
+    <div class="field"><label>عیار (در صورت طلا)</label><select id="tradeKarat"><option value="18">۱۸ عیار (۷۵۰)</option><option value="21">۲۱ عیار</option><option value="24">۲۴ عیار</option><option value="other">سایر / سکه</option></select></div>
+    <div class="field"><label>مبلغ کل (تومان)</label><input id="tradeAmount" inputmode="decimal" placeholder="مبلغ نهایی"></div>
+    <div class="field">
+     <label><span>تاریخ شمسی معامله</span><button type="button" class="chip" onclick="setTradeJalaliToday()">امروز</button></label>
+     <div class="jalali-picker">
+      <select id="tradeJDay" aria-label="روز"></select>
+      <select id="tradeJMonth" aria-label="ماه"></select>
+      <select id="tradeJYear" aria-label="سال"></select>
+     </div>
+    </div>
+    <div class="field"><label>یادداشت</label><input id="tradeNote" placeholder="توضیحات معامله"></div>
+   </div>
+   <div class="formactions">
+    <button class="btn" id="tradeSubmitBtn" onclick="saveTrade()">ذخیره معامله</button>
+    <button class="btn secondary" onclick="clearTradeForm()">انصراف / پاک کردن</button>
+   </div>
+  </div>
+  <div class="sectionhead"><div><h2>دفتر معاملات</h2><p>تمام تاریخ‌ها به صورت شمسی نمایش داده می‌شوند</p></div></div>
+  <div class="panel">
+   <div class="filterbar">
+    <input id="tradeSearch" placeholder="جستجو در نام کالا، مشتری یا یادداشت…" oninput="renderTrades()">
+    <select id="tradeFilterSide" onchange="renderTrades()"><option value="all">همه معاملات</option><option value="sell">فقط فروش</option><option value="buy">فقط خرید</option></select>
+    <select id="tradeFilterType" onchange="renderTrades()"><option value="all">همه دسته‌ها</option><option value="jewelry">زیورآلات</option><option value="melted">آب‌شده</option><option value="used">دست‌دوم</option><option value="coin">سکه</option><option value="currency">دلار / ارز</option></select>
+   </div>
+   <div class="tablewrap" id="tradeTable"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-inventory">
+  <div class="panel"><div class="panelhead"><h3 id="invFormTitle">افزودن به موجودی</h3><small>ثبت و ویرایش موجودی طلا و سکه</small></div>
+   <input type="hidden" id="invEditId" value="">
+   <div class="formgrid">
+    <div class="field"><label>دسته</label><select id="invType" onchange="onInvTypeChange()"><option value="jewelry">زیورآلات ساخته‌شده</option><option value="melted">آب‌شده</option><option value="used">دست‌دوم</option><option value="coin">سکه</option><option value="currency">دلار / ارز</option></select></div>
+    <div class="field" id="invCoinWrap" style="display:none"><label>نوع سکه (برای ارزش‌گذاری خودکار)</label><select id="invCoinType"><option value="coin-emami">تمام امامی</option><option value="coin-bahar-azadi">تمام بهار آزادی</option><option value="coin-half">نیم سکه</option><option value="coin-quarter">ربع سکه</option><option value="coin-gram">سکه گرمی</option></select></div>
+    <div class="field"><label>نام کالا</label><input id="invName" placeholder="نام یا کد کالا"></div>
+    <div class="field"><label>وزن / تعداد</label><input id="invWeight" inputmode="decimal" value="1"></div>
+    <div class="field"><label>واحد</label><select id="invUnit"><option value="g">گرم</option><option value="sot">سوت</option><option value="mesghal">مثقال</option><option value="kg">کیلوگرم</option><option value="piece">عدد / قطعه</option><option value="usd">دلار ($)</option></select></div>
+    <div class="field" id="invKaratWrap"><label>عیار</label><select id="invKarat"><option value="18">۱۸ عیار (۷۵۰)</option><option value="21">۲۱ عیار</option><option value="24">۲۴ عیار</option><option value="other">سایر</option></select></div>
+    <div class="field"><label>قیمت خرید کل (تومان)</label><input id="invCost" inputmode="decimal" placeholder="اختیاری"></div>
+   </div>
+   <div class="formactions">
+    <button class="btn" id="invSubmitBtn" onclick="saveInventory()">افزودن موجودی</button>
+    <button class="btn secondary" onclick="clearInvForm()">پاک کردن</button>
+   </div>
+  </div>
+  <div class="sectionhead"><div><h2>فهرست موجودی</h2><p>محاسبه خودکار ارزش روز بر اساس نرخ آنلاین</p></div></div>
+  <div class="panel">
+   <div class="filterbar">
+    <input id="invSearch" placeholder="جستجو در نام کالا…" oninput="renderInventory()">
+    <select id="invFilterType" onchange="renderInventory()"><option value="all">همه دسته‌ها</option><option value="jewelry">زیورآلات</option><option value="melted">آب‌شده</option><option value="used">دست‌دوم</option><option value="coin">سکه</option><option value="currency">دلار / ارز</option></select>
+   </div>
+   <div class="tablewrap" id="inventoryTable"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-customers">
+  <div class="panel"><div class="panelhead"><h3 id="custFormTitle">ثبت مشتری جدید</h3><small>دفتر اطلاعات و حساب مشتریان</small></div>
+   <input type="hidden" id="custEditId" value="">
+   <div class="formgrid">
+    <div class="field"><label>نام و نام خانوادگی</label><input id="customerName" placeholder="نام مشتری"></div>
+    <div class="field"><label>شماره تماس</label><input id="customerPhone" inputmode="tel" placeholder="شماره موبایل"></div>
+    <div class="field full"><label>توضیحات</label><input id="customerNote" placeholder="آدرس یا توضیحات"></div>
+   </div>
+   <div class="formactions">
+    <button class="btn" id="custSubmitBtn" onclick="saveCustomer()">ذخیره مشتری</button>
+    <button class="btn secondary" onclick="clearCustomerForm()">پاک کردن</button>
+   </div>
+  </div>
+  <div class="sectionhead"><div><h2>دفتر مشتریان</h2><p>با کلیک روی «سوابق» ریز معاملات هر مشتری را ببینید</p></div></div>
+  <div class="panel">
+   <div class="filterbar"><input id="custSearch" placeholder="جستجوی نام یا شماره تماس مشتری…" oninput="renderCustomers()"></div>
+   <div class="tablewrap" id="customerTable"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-reports">
+  <div class="grid stats">
+   <div class="stat"><div class="slabel">تعداد معاملات</div><div class="svalue" id="reportCount">۰</div></div>
+   <div class="stat"><div class="slabel">مجموع فروش</div><div class="svalue goldtext" id="reportSales">۰</div></div>
+   <div class="stat"><div class="slabel">مجموع خرید</div><div class="svalue" id="reportBuys">۰</div></div>
+   <div class="stat"><div class="slabel">خالص جریان نقدی</div><div class="svalue" id="reportNet">۰</div></div>
+  </div>
+  <div class="panel"><div class="panelhead"><h3>خلاصه عملکرد</h3><small>بر اساس داده‌های ذخیره‌شده</small></div><div id="reportSummary" class="muted" style="line-height:2.4;font-size:12px"></div></div>
+  <div class="formactions"><button class="btn" onclick="exportCSV()">خروجی معاملات (CSV)</button><button class="btn secondary" onclick="backupData()">پشتیبان کامل اطلاعات</button></div>
+ </section>
+
+ <section class="page" id="page-settings">
+  <div class="panel"><div class="panelhead"><h3>تنظیمات برنامه</h3><small>مقادیر پیش‌فرض ماشین‌حساب و وزن</small></div>
+   <div class="notice">اتصال قیمت بدون نیاز به API Key انجام می‌شود و هر ۱۰ دقیقه به‌روزرسانی می‌گردد.</div>
+   <div class="formgrid">
+    <div class="field"><label>درصد مالیات پیش‌فرض ماشین‌حساب</label><input id="settingTax" inputmode="decimal" value="9"></div>
+    <div class="field"><label>واحد پیش‌فرض وزن در کل برنامه</label><select id="settingUnit"><option value="g">گرم</option><option value="sot">سوت</option><option value="mesghal">مثقال</option><option value="kg">کیلوگرم</option></select></div>
+    <div class="field"><label>اجرت پیش‌فرض زیورآلات (درصد)</label><input id="settingWage" inputmode="decimal" value="12"></div>
+    <div class="field"><label>سود پیش‌فرض فروشنده (درصد)</label><input id="settingProfit" inputmode="decimal" value="7"></div>
+   </div>
+   <div class="formactions"><button class="btn" onclick="saveSettings()">ذخیره تنظیمات</button><button class="btn secondary" onclick="fetchPrices(true)">دریافت دوباره قیمت‌ها</button></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="panelhead"><h3>مدیریت اطلاعات</h3><small>اطلاعات فقط در حافظه همین مرورگر است</small></div><p class="muted" style="font-size:11px;line-height:2">برای انتقال به گوشی دیگر، فایل پشتیبان بگیرید و در دستگاه مقصد بازیابی کنید.</p><div class="formactions"><button class="btn" onclick="backupData()">دریافت فایل پشتیبان</button><label class="btn secondary" style="display:inline-flex;align-items:center">بازیابی پشتیبان<input type="file" accept="application/json" style="display:none" onchange="restoreData(event)"></label><button class="btn danger" onclick="clearAllData()">حذف همه اطلاعات</button></div></div>
+  <div class="panel" style="margin-top:14px"><div class="panelhead"><h3>وضعیت اتصال قیمت</h3><small id="connectionText">بررسی نشده</small></div><div id="connectionDetail" class="muted" style="font-size:11px;line-height:2">برای دریافت قیمت، دکمه به‌روزرسانی را بزنید.</div></div>
+ </section>
+</main>
+</div>
+
+<div class="modal" id="custModal" onclick="if(event.target===this)closeCustModal()">
+ <div class="modalbox">
+  <div class="panelhead"><h3 id="custModalTitle">سوابق مشتری</h3><button class="btn secondary sm" onclick="closeCustModal()">بستن</button></div>
+  <div id="custModalBody"></div>
+ </div>
+</div>
+
+<script>
+function coalesce(a,b){
+ return (a!==undefined && a!==null)?a:b;
+}
+function structuredCopy(x){
+ return JSON.parse(JSON.stringify(x));
+}
+
+const DBKEY='hesabyar_gold_pro_v3';
+const defaultDB={
+ trades:[],
+ inventory:[],
+ customers:[],
+ prices:{},
+ prevPrices:{},
+ changes:{},
+ priceUpdated:null,
+ priceGenerated:null,
+ priceStale:true,
+ priceSource:'',
+ settings:{tax:9,unit:'g',wage:12,profit:7}
+};
+
+let db=loadDB();
+
+function loadDB(){
+ try{
+  const parsed=JSON.parse(localStorage.getItem(DBKEY)||'{}');
+  return Object.assign({},defaultDB,parsed,{
+   settings:Object.assign({},defaultDB.settings,parsed.settings||{})
+  });
+ }catch(e){
+  return structuredCopy(defaultDB);
+ }
+}
+
+function saveDB(){
+ try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(_){}
+ renderAll();
+}
+
+const enDigits=function(s){
+ return String(coalesce(s,'')).replace(/[۰-۹]/g,function(d){
+  return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+ }).replace(/[٠-٩]/g,function(d){
+  return String('٠١٢٣٤٥٦۷۸۹'.indexOf(d));
+ });
+};
+
+function num(v){
+ if(typeof v==='number')return Number.isFinite(v)?v:0;
+ const n=Number(enDigits(v).replace(/[٬,،\s]/g,'').replace(/٫/g,'.'));
+ return Number.isFinite(n)?n:0;
+}
+
+function fmt(v,max){
+ const m=(typeof max==='number')?max:0;
+ if(!Number.isFinite(Number(v)))return '—';
+ return new Intl.NumberFormat('fa-IR',{maximumFractionDigits:m,minimumFractionDigits:0}).format(Number(v));
+}
+
+function money(v){
+ return fmt(Math.round(v))+' تومان';
+}
+
+function esc(s){
+ return String(coalesce(s,'')).replace(/[&<>"']/g,function(c){
+  return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+ });
+}
+
+const JALALI_MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+
+function isJalaliLeap(jy){
+ const breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+ let bl=breaks.length,jp=breaks[0],jm,jump=0,leap,n,i;
+ if(jy<jp||jy>=breaks[bl-1])return false;
+ for(i=1;i<bl;i++){jm=breaks[i];jump=jm-jp;if(jy<jm)break;jp=jm;}
+ n=jy-jp;
+ if(jump-n<6)n=n-jump+Math.floor((jump+4)/33)*33;
+ leap=(((n+1)%33)-1)%4;
+ if(leap===-1)leap=4;
+ return leap===0;
+}
+
+function jalaliMonthDays(jy,jm){
+ if(jm<=6)return 31;
+ if(jm<=11)return 30;
+ return isJalaliLeap(jy)?30:29;
+}
+
+function gregorianToJalali(gy,gm,gd){
+ const g_d_m=[0,31,59,90,120,151,181,212,243,273,304,334];
+ let gy2=(gm>2)?(gy+1):gy;
+ let days=355666+(365*gy)+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd+g_d_m[gm-1];
+ let jy=-1595+(33*Math.floor(days/12053));
+ days%=12053;
+ jy+=4*Math.floor(days/1461);
+ days%=1461;
+ if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365;}
+ let jm=(days<186)?1+Math.floor(days/31):7+Math.floor((days-186)/30);
+ let jd=1+((days<186)?(days%31):((days-186)%30));
+ return {jy:jy,jm:jm,jd:jd};
+}
+
+function todayJalali(){
+ try{
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
+  return gregorianToJalali(parts[0],parts[1],parts[2]);
+ }catch(_){
+  const now=new Date();
+  return gregorianToJalali(now.getFullYear(),now.getMonth()+1,now.getDate());
+ }
+}
+
+function nowIran(){
+ const j=todayJalali();
+ return String(j.jy)+'/'+String(j.jm).padStart(2,'0')+'/'+String(j.jd).padStart(2,'0');
+}
+
+function dateFa(d){
+ if(!d)return '—';
+ const s=enDigits(String(d)).trim();
+ if(/^\d{4}\/\d{1,2}\/\d{1,2}$/.test(s)){
+  const parts=s.split('/').map(Number);
+  return fmt(parts[0]).replace(/٬/g,'')+'/'+String(parts[1]).padStart(2,'0').replace(/[0-9]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'[Number(x)];})+'/'+String(parts[2]).padStart(2,'0').replace(/[0-9]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'[Number(x)];});
+ }
+ if(/^\d{4}-\d{1,2}-\d{1,2}/.test(s)){
+  const parts=s.slice(0,10).split('-').map(Number);
+  const j=gregorianToJalali(parts[0],parts[1],parts[2]);
+  return dateFa(j.jy+'/'+j.jm+'/'+j.jd);
+ }
+ try{
+  return new Date(d).toLocaleDateString('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'});
+ }catch(_){
+  return s;
+ }
+}
+
+function initJalaliPicker(){
+ const ySel=document.getElementById('tradeJYear');
+ const mSel=document.getElementById('tradeJMonth');
+ const dSel=document.getElementById('tradeJDay');
+ if(!ySel||!mSel||!dSel)return;
+ const curY=todayJalali().jy;
+ ySel.innerHTML='';
+ for(let y=curY-5;y<=curY+2;y++){
+  ySel.innerHTML+='<option value="'+y+'">'+fmt(y).replace(/٬/g,'')+'</option>';
+ }
+ mSel.innerHTML=JALALI_MONTHS.map(function(m,i){
+  return '<option value="'+(i+1)+'">'+m+'</option>';
+ }).join('');
+ const syncDays=function(){
+  const jy=Number(ySel.value);
+  const jm=Number(mSel.value);
+  const maxD=jalaliMonthDays(jy,jm);
+  const prevD=Number(dSel.value)||1;
+  dSel.innerHTML='';
+  for(let d=1;d<=maxD;d++){
+   dSel.innerHTML+='<option value="'+d+'">'+fmt(d)+'</option>';
+  }
+  dSel.value=String(Math.min(prevD,maxD));
+ };
+ ySel.addEventListener('change',syncDays);
+ mSel.addEventListener('change',syncDays);
+ setTradeJalaliToday();
+}
+
+function setTradeJalaliDate(jStr){
+ const ySel=document.getElementById('tradeJYear');
+ const mSel=document.getElementById('tradeJMonth');
+ const dSel=document.getElementById('tradeJDay');
+ if(!ySel||!mSel||!dSel)return;
+ let j=todayJalali();
+ const s=enDigits(String(jStr||'')).trim();
+ if(/^\d{4}\/\d{1,2}\/\d{1,2}$/.test(s)){
+  const p=s.split('/').map(Number);
+  j={jy:p[0],jm:p[1],jd:p[2]};
+ }else if(/^\d{4}-\d{1,2}-\d{1,2}/.test(s)){
+  const p=s.slice(0,10).split('-').map(Number);
+  j=gregorianToJalali(p[0],p[1],p[2]);
+ }
+ const hasYear=Array.prototype.some.call(ySel.options,function(o){return Number(o.value)===j.jy;});
+ if(!hasYear){
+  ySel.innerHTML+='<option value="'+j.jy+'">'+fmt(j.jy).replace(/٬/g,'')+'</option>';
+ }
+ ySel.value=String(j.jy);
+ mSel.value=String(j.jm);
+ mSel.dispatchEvent(new Event('change'));
+ dSel.value=String(j.jd);
+}
+
+function setTradeJalaliToday(){
+ const j=todayJalali();
+ setTradeJalaliDate(j.jy+'/'+j.jm+'/'+j.jd);
+}
+
+function getTradeJalaliValue(){
+ const y=document.getElementById('tradeJYear').value;
+ const m=String(document.getElementById('tradeJMonth').value).padStart(2,'0');
+ const d=String(document.getElementById('tradeJDay').value).padStart(2,'0');
+ return y+'/'+m+'/'+d;
+}
+
+function weightToSot(v,u){
+ v=num(v);
+ if(u==='kg')return Math.round(v*1000000);
+ if(u==='oz')return Math.round(v*31103.4768);
+ if(u==='g')return Math.round(v*1000);
+ if(u==='mesghal')return Math.round(v*4608);
+ if(u==='sot')return Math.round(v);
+ return 0;
+}
+
+function sotText(sot,u){
+ const unit=u||'g';
+ if(unit==='kg')return fmt(sot/1000000,6)+' کیلوگرم';
+ if(unit==='oz')return fmt(sot/31103.4768,4)+' انس';
+ if(unit==='sot')return fmt(sot)+' سوت';
+ if(unit==='mesghal')return fmt(sot/4608,3)+' مثقال';
+ return fmt(sot/1000,3)+' گرم';
+}
+
+function weightLabel(rec){
+ const rawQty=coalesce(rec.quantity,rec.weight);
+ if(rec.unit==='usd')return fmt(coalesce(rawQty,0),2)+' دلار';
+ if(rec.unit==='piece')return fmt(coalesce(rawQty,0))+' عدد';
+ const fallbackSot=Math.round((Number(rec.weight)||0)*1000);
+ return sotText(coalesce(rec.weightSot,fallbackSot),rec.unit||'g');
+}
+
+function typeName(t){
+ return ({jewelry:'زیورآلات',melted:'آب‌شده',used:'دست‌دوم',coin:'سکه',currency:'دلار / ارز'})[t]||t;
+}
+
+function coinName(id){
+ return ({'coin-emami':'تمام امامی','coin-bahar-azadi':'تمام بهار آزادی','coin-half':'نیم سکه','coin-quarter':'ربع سکه','coin-gram':'سکه گرمی'})[id]||id;
+}
+
+function updateClock(){
+ const d=new Date();
+ const cEl=document.getElementById('clock');
+ const dEl=document.getElementById('date');
+ if(cEl){
+  try{
+   cEl.textContent=new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);
+  }catch(_){
+   cEl.textContent=d.toTimeString().slice(0,8);
+  }
+ }
+ if(dEl){
+  try{
+   dEl.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(d);
+  }catch(_){
+   dEl.textContent=nowIran();
+  }
+ }
+}
+setInterval(updateClock,1000);
+updateClock();
+
+const pageTitles={
+ dashboard:'داشبورد مدیریتی',
+ calculator:'ماشین‌حساب تخصصی طلا',
+ transactions:'دفتر معاملات',
+ inventory:'مدیریت موجودی',
+ customers:'دفتر مشتریان',
+ reports:'گزارش‌های مالی',
+ settings:'تنظیمات برنامه'
+};
+
+function go(p){
+ Array.prototype.forEach.call(document.querySelectorAll('.page'),function(x){
+  x.classList.toggle('active',x.id==='page-'+p);
+ });
+ Array.prototype.forEach.call(document.querySelectorAll('.nav button'),function(x){
+  x.classList.toggle('active',x.dataset.page===p);
+ });
+ const titleEl=document.getElementById('pageTitle');
+ if(titleEl)titleEl.textContent=pageTitles[p]||'داشبورد مدیریتی';
+ if(p==='calculator')calculate();
+ window.scrollTo(0,0);
+}
+
+Array.prototype.forEach.call(document.querySelectorAll('.nav button'),function(b){
+ b.addEventListener('click',function(){go(b.dataset.page);});
+});
+
+function setChgEl(id,pct){
+ const el=document.getElementById('chg-'+id);
+ if(!el)return;
+ if(!Number.isFinite(pct)||Math.abs(pct)<0.005){
+  el.className='chg';
+  el.textContent='۰.۰٪';
+  return;
+ }
+ if(pct>0){
+  el.className='chg up';
+  el.textContent='+'+fmt(pct,2)+'٪ ▲';
+ }else{
+  el.className='chg down';
+  el.textContent='-'+fmt(Math.abs(pct),2)+'٪ ▼';
+ }
+}
+
+function calcPct(curr,prev){
+ const c=Number(curr||0),p=Number(prev||0);
+ if(!c||!p)return null;
+ return ((c-p)/p)*100;
+}
+
+function renderPrices(){
+ db.prevPrices=db.prevPrices||{};
+ db.prices=db.prices||{};
+ db.changes=db.changes||{};
+ const names=['gold-18k','gold-24k','gold-mesghal','coin-emami','coin-bahar-azadi','coin-half','coin-quarter','coin-gram','usd','usdt'];
+ for(let i=0;i<names.length;i++){
+  const id=names[i];
+  const el=document.getElementById('price-'+id);
+  if(el)el.textContent=db.prices[id]?fmt(db.prices[id]):'—';
+  const pct=Number.isFinite(db.changes[id])?db.changes[id]:calcPct(db.prices[id],db.prevPrices[id]);
+  setChgEl(id,pct);
+ }
+
+ const ozEl=document.getElementById('price-xau-usd');
+ if(ozEl)ozEl.textContent=db.prices['xau-usd']?('$'+fmt(db.prices['xau-usd'],2)):'—';
+ setChgEl('xau-usd',Number.isFinite(db.changes['xau-usd'])?db.changes['xau-usd']:calcPct(db.prices['xau-usd'],db.prevPrices['xau-usd']));
+
+ const mGram=db.prices['gold-mesghal']?(db.prices['gold-mesghal']/4.3318):(db.prices['gold-18k']||0);
+ const meltedEl=document.getElementById('price-melted-gram');
+ if(meltedEl)meltedEl.textContent=mGram?fmt(mGram):'—';
+ setChgEl('melted-gram',calcPct(mGram,db.prevPrices['melted-gram']));
+
+ const ozT=(db.prices['xau-usd']||0)*(db.prices['usd']||0);
+ const ozTomanEl=document.getElementById('price-ounce-toman');
+ if(ozTomanEl)ozTomanEl.textContent=ozT?fmt(ozT):'—';
+ setChgEl('ounce-toman',calcPct(ozT,db.prevPrices['ounce-toman']));
+
+ const cryptos=['btc','eth'];
+ for(let j=0;j<cryptos.length;j++){
+  const cid=cryptos[j];
+  const cel=document.getElementById('price-'+cid);
+  if(cel)cel.textContent=db.prices[cid]?('$'+fmt(db.prices[cid],2)):'—';
+  const cpct=Number.isFinite(db.changes[cid])?db.changes[cid]:calcPct(db.prices[cid],db.prevPrices[cid]);
+  setChgEl(cid,cpct);
+ }
+
+ const btcT=(db.prices['btc']||0)*(db.prices['usdt']||db.prices['usd']||0);
+ const btcTEl=document.getElementById('price-btc-toman');
+ if(btcTEl)btcTEl.textContent=btcT?fmt(btcT):'—';
+
+ const st=document.getElementById('priceStatus');
+ if(st){
+  if(db.priceUpdated){
+   st.innerHTML='<span class="statusdot '+(db.priceStale?'off':'')+'"></span>'+(db.priceStale?'قیمت قدیمی / هشدار':'قیمت به‌روز');
+  }else{
+   st.innerHTML='<span class="statusdot off"></span>در انتظار دریافت';
+  }
+ }
+
+ const updEl=document.getElementById('priceUpdated');
+ if(updEl){
+  const srcLabel=db.priceSource||'منابع آنلاین';
+  const timeText=db.priceUpdated?new Date(db.priceUpdated).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'}):'هنوز دریافت نشده';
+  updEl.textContent='آخرین دریافت: '+timeText+' · منبع: '+srcLabel;
+ }
+
+ const rateBadge=document.getElementById('calcLiveRateBadge');
+ if(rateBadge){
+  rateBadge.textContent='۱۸ عیار: '+(db.prices['gold-18k']?fmt(db.prices['gold-18k']):'—')+' | دلار: '+(db.prices['usd']?fmt(db.prices['usd']):'—')+' | BTC: '+(db.prices['btc']?('$'+fmt(db.prices['btc'],0)):'—');
+ }
+
+ const usdHint=document.getElementById('usdConvRateHint');
+ if(usdHint){
+  usdHint.textContent='نرخ دلار: '+(db.prices['usd']?money(db.prices['usd']):'دریافت نشده');
+ }
+
+ renderGoldSignal();
+}
+
+function renderGoldSignal(){
+ const badge=document.getElementById('sigBadge');
+ const reasonsEl=document.getElementById('sigReasons');
+ if(!badge||!reasonsEl)return;
+ const g18=Number(db.prices['gold-18k']||0);
+ const mazanneh=Number(db.prices['gold-mesghal']||0);
+ const usd=Number(db.prices['usd']||0);
+ const xau=Number(db.prices['xau-usd']||0);
+ const emami=Number(db.prices['coin-emami']||0);
+
+ const mazPerGram=mazanneh?(mazanneh/4.3318):0;
+ const intrinsic18=(xau&&usd)?(((xau*usd)/31.1034768)*0.75):0;
+ const refMarket18=mazPerGram||g18;
+ const spreadPct=(intrinsic18&&refMarket18)?(((refMarket18-intrinsic18)/intrinsic18)*100):0;
+ const coinIntrinsic=(xau&&usd)?(((xau*usd)/31.1034768)*7.3324):0;
+ const coinBubblePct=(coinIntrinsic&&emami)?(((emami-coinIntrinsic)/coinIntrinsic)*100):0;
+
+ document.getElementById('sigMazannehPerGram').textContent=mazPerGram?money(mazPerGram):'—';
+ document.getElementById('sigIntrinsic18').textContent=intrinsic18?money(intrinsic18):'—';
+ document.getElementById('sigSpread').textContent=intrinsic18?((spreadPct>=0?'+':'')+fmt(spreadPct,1)+'٪'):'—';
+ document.getElementById('sigCoinBubble').textContent=coinIntrinsic?((coinBubblePct>=0?'+':'')+fmt(coinBubblePct,1)+'٪'):'—';
+
+ if(!g18&&!mazanneh&&!xau){
+  badge.className='sigpill hold';
+  badge.textContent='در انتظار نرخ‌ها';
+  reasonsEl.innerHTML='<li>نرخ‌های بازار هنوز دریافت نشده‌اند.</li>';
+  return;
+ }
+
+ let score=0;
+ const notes=[];
+ if(intrinsic18&&refMarket18){
+  if(spreadPct<-1.5){
+   score+=2;
+   notes.push('بازار داخلی ('+fmt(refMarket18)+' تومان) پایین‌تر از نرخ ذاتی انس و دلار ('+fmt(intrinsic18)+' تومان) معامله می‌شود؛ امتیاز خرید/تجمیع.');
+  }else if(spreadPct>4.5){
+   score-=2;
+   notes.push('اختلاف مثبت '+fmt(spreadPct,1)+'٪ نرخ داخلی نسبت به نرخ ذاتی انس و دلار نشان‌دهنده گرانی نسبی بازار تهران است.');
+  }else{
+   notes.push('نرخ طلای داخلی با نرخ محاسباتی انس جهانی و دلار در محدوده متعادل ('+(spreadPct>=0?'+':'')+fmt(spreadPct,1)+'٪) قرار دارد.');
+  }
+ }
+ if(coinIntrinsic&&emami){
+  if(coinBubblePct>18){
+   score-=1;
+   notes.push('حباب تخمینی سکه امامی حدود '+fmt(coinBubblePct,1)+'٪ است؛ در خرید سکه احتیاط و پله‌ای عمل کنید.');
+  }else if(coinBubblePct<6){
+   score+=1;
+   notes.push('حباب سکه امامی پایین (حدود '+fmt(coinBubblePct,1)+'٪) برآورد می‌شود؛ جذابیت نسبی برای سکه وجود دارد.');
+  }else{
+   notes.push('حباب سکه امامی در محدوده متوسط ('+fmt(coinBubblePct,1)+'٪) قرار دارد.');
+  }
+ }
+ if(mazanneh&&g18){
+  notes.push('مظنه تهران '+fmt(mazanneh)+' تومان است (هر گرم معادل مظنه: '+fmt(mazPerGram)+' تومان در برابر تابلو ۱۸ عیار '+fmt(g18)+' تومان).');
+ }
+
+ if(score>=2){
+  badge.className='sigpill buy';
+  badge.textContent='سیگنال خرید / تجمیع پله‌ای';
+ }else if(score<=-2){
+  badge.className='sigpill sell';
+  badge.textContent='سیگنال احتیاط / شناسایی سود';
+ }else{
+  badge.className='sigpill hold';
+  badge.textContent='سیگنال خنثی / رصد بازار';
+ }
+ reasonsEl.innerHTML=notes.map(function(n){return '<li>'+esc(n)+'</li>';}).join('');
+}
+
+async function fetchWithTimeout(url,ms){
+ const timeoutMs=ms||7000;
+ const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+ const timer=setTimeout(function(){if(ctrl)ctrl.abort();},timeoutMs);
+ try{
+  const opts=ctrl?{cache:'no-store',signal:ctrl.signal}:{cache:'no-store'};
+  const res=await fetch(url,opts);
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  return await res.json();
+ }finally{
+  clearTimeout(timer);
+ }
+}
+
+async function fetchPrices(manual){
+ const status=document.getElementById('priceStatus');
+ if(manual&&status)status.innerHTML='<span class="statusdot off"></span>در حال دریافت…';
+ const prevSnapshot=Object.assign({},db.prices||{});
+ if(db.prices&&db.prices['gold-mesghal'])prevSnapshot['melted-gram']=db.prices['gold-mesghal']/4.3318;
+ if(db.prices&&db.prices['xau-usd']&&db.prices['usd'])prevSnapshot['ounce-toman']=db.prices['xau-usd']*db.prices['usd'];
+
+ const fresh={};
+ const changes={};
+ const sourcesUsed=[];
+ let generatedUtc=null;
+ let isStale=false;
+
+ const nerkhEndpoints=[
+  'https://nerkhara.com/api/v1/latest.json',
+  'https://api.allorigins.win/raw?url='+encodeURIComponent('https://nerkhara.com/api/v1/latest.json'),
+  'https://corsproxy.io/?'+encodeURIComponent('https://nerkhara.com/api/v1/latest.json')
+ ];
+ const wanted=['gold-18k','gold-24k','gold-mesghal','coin-emami','coin-bahar-azadi','coin-half','coin-quarter','coin-gram','usd','xau-usd'];
+
+ for(let i=0;i<nerkhEndpoints.length;i++){
+  try{
+   const data=await fetchWithTimeout(nerkhEndpoints[i],6000);
+   const arr=Array.isArray(data)?data:(Array.isArray((data||{}).items)?data.items:(Array.isArray((data||{}).data)?data.data:null));
+   if(arr){
+    generatedUtc=(data&&data.generated_utc)||(data&&data.updated_at)||null;
+    for(let k=0;k<arr.length;k++){
+     const item=arr[k]||{};
+     const rawId=String(item.id||item.slug||item.key||item.name_en||'').toLowerCase();
+     let mappedId=rawId;
+     if(rawId.indexOf('usd')>-1||rawId==='dollar'||rawId==='usd-free'||rawId==='currency-usd')mappedId='usd';
+     else if(rawId.indexOf('xau')>-1||rawId.indexOf('ounce')>-1||rawId==='world-gold'||rawId==='ons')mappedId='xau-usd';
+     else if(rawId.indexOf('mesghal')>-1||rawId.indexOf('mazanneh')>-1||rawId.indexOf('abshodeh')>-1)mappedId='gold-mesghal';
+     else if(rawId.indexOf('18k')>-1||rawId==='gold-18')mappedId='gold-18k';
+     else if(rawId.indexOf('24k')>-1||rawId==='gold-24')mappedId='gold-24k';
+     else if(rawId.indexOf('emami')>-1)mappedId='coin-emami';
+     else if(rawId.indexOf('bahar')>-1)mappedId='coin-bahar-azadi';
+     else if(rawId.indexOf('half')>-1)mappedId='coin-half';
+     else if(rawId.indexOf('quarter')>-1)mappedId='coin-quarter';
+     else if(rawId.indexOf('gram')>-1&&rawId.indexOf('coin')>-1)mappedId='coin-gram';
+
+     const rawPrice=coalesce(coalesce(item.price,item.value),coalesce(coalesce(item.sell,item.buy),item.last));
+     if(wanted.indexOf(mappedId)>-1&&Number.isFinite(Number(rawPrice))&&Number(rawPrice)>0){
+      fresh[mappedId]=Number(rawPrice);
+      const pctRaw=coalesce(coalesce(item.change_percent,item.percent_change),coalesce(coalesce(item.changePct,item.delta_percent),coalesce(item.change_24h,item.diff_percent)));
+      if(Number.isFinite(Number(pctRaw)))changes[mappedId]=Number(pctRaw);
+     }
+    }
+    if(Object.keys(fresh).length>0){
+     isStale=wanted.some(function(id){
+      const found=arr.find(function(x){return String((x&&x.id)||(x&&x.slug)||'').toLowerCase()===id;});
+      return Boolean(found&&found.stale===true);
+     });
+     sourcesUsed.push('NerkhAra');
+     break;
+    }
+   }
+  }catch(_){}
+ }
+
+ const cgUrls=[
+  'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,pax-gold&vs_currencies=usd,irr&include_24hr_change=true',
+  'https://api.allorigins.win/raw?url='+encodeURIComponent('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,pax-gold&vs_currencies=usd,irr&include_24hr_change=true')
+ ];
+ for(let c=0;c<cgUrls.length;c++){
+  try{
+   const cg=await fetchWithTimeout(cgUrls[c],6500);
+   if(cg&&cg.bitcoin&&cg.bitcoin.usd){
+    fresh['btc']=Number(cg.bitcoin.usd);
+    if(Number.isFinite(Number(cg.bitcoin.usd_24h_change)))changes['btc']=Number(cg.bitcoin.usd_24h_change);
+   }
+   if(cg&&cg.ethereum&&cg.ethereum.usd){
+    fresh['eth']=Number(cg.ethereum.usd);
+    if(Number.isFinite(Number(cg.ethereum.usd_24h_change)))changes['eth']=Number(cg.ethereum.usd_24h_change);
+   }
+   if(cg&&cg.tether&&cg.tether.irr){
+    fresh['usdt']=Math.round(Number(cg.tether.irr)/10);
+    if(Number.isFinite(Number(cg.tether.irr_24h_change)))changes['usdt']=Number(cg.tether.irr_24h_change);
+   }
+   if(!fresh['xau-usd']&&cg&&cg['pax-gold']&&cg['pax-gold'].usd){
+    fresh['xau-usd']=Number(cg['pax-gold'].usd);
+    if(Number.isFinite(Number(cg['pax-gold'].usd_24h_change)))changes['xau-usd']=Number(cg['pax-gold'].usd_24h_change);
+   }
+   if(fresh['btc']||fresh['eth']||fresh['usdt']||fresh['xau-usd']){
+    if(sourcesUsed.indexOf('CoinGecko')===-1)sourcesUsed.push('CoinGecko');
+    break;
+   }
+  }catch(_){}
+ }
+
+ if(!fresh['btc']||!fresh['eth']){
+  const cpBtcUrls=[
+   'https://api.coinpaprika.com/v1/tickers/btc-bitcoin',
+   'https://api.allorigins.win/raw?url='+encodeURIComponent('https://api.coinpaprika.com/v1/tickers/btc-bitcoin')
+  ];
+  for(let p=0;p<cpBtcUrls.length;p++){
+   try{
+    const cp=await fetchWithTimeout(cpBtcUrls[p],6000);
+    if(!fresh['btc']&&cp&&cp.quotes&&cp.quotes.USD&&cp.quotes.USD.price){
+     fresh['btc']=Number(cp.quotes.USD.price);
+     if(Number.isFinite(Number(cp.quotes.USD.percent_change_24h)))changes['btc']=Number(cp.quotes.USD.percent_change_24h);
+     if(sourcesUsed.indexOf('CoinPaprika')===-1)sourcesUsed.push('CoinPaprika');
+     break;
+    }
+   }catch(_){}
+  }
+  const cpEthUrls=[
+   'https://api.coinpaprika.com/v1/tickers/eth-ethereum',
+   'https://api.allorigins.win/raw?url='+encodeURIComponent('https://api.coinpaprika.com/v1/tickers/eth-ethereum')
+  ];
+  for(let q=0;q<cpEthUrls.length;q++){
+   try{
+    const cpEth=await fetchWithTimeout(cpEthUrls[q],6000);
+    if(!fresh['eth']&&cpEth&&cpEth.quotes&&cpEth.quotes.USD&&cpEth.quotes.USD.price){
+     fresh['eth']=Number(cpEth.quotes.USD.price);
+     if(Number.isFinite(Number(cpEth.quotes.USD.percent_change_24h)))changes['eth']=Number(cpEth.quotes.USD.percent_change_24h);
+     if(sourcesUsed.indexOf('CoinPaprika')===-1)sourcesUsed.push('CoinPaprika');
+     break;
+    }
+   }catch(_){}
+  }
+ }
+
+ if(!fresh['btc']||!fresh['eth']){
+  const binUrls=[
+   'https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22%5D',
+   'https://api.allorigins.win/raw?url='+encodeURIComponent('https://api.binance.com/api/v3/ticker/24hr?symbols=["BTCUSDT","ETHUSDT"]')
+  ];
+  for(let b=0;b<binUrls.length;b++){
+   try{
+    const bData=await fetchWithTimeout(binUrls[b],6000);
+    if(Array.isArray(bData)){
+     for(let m=0;m<bData.length;m++){
+      const row=bData[m]||{};
+      if(row.symbol==='BTCUSDT'&&!fresh['btc']&&Number(row.lastPrice)>0){
+       fresh['btc']=Number(row.lastPrice);
+       if(Number.isFinite(Number(row.priceChangePercent)))changes['btc']=Number(row.priceChangePercent);
+      }
+      if(row.symbol==='ETHUSDT'&&!fresh['eth']&&Number(row.lastPrice)>0){
+       fresh['eth']=Number(row.lastPrice);
+       if(Number.isFinite(Number(row.priceChangePercent)))changes['eth']=Number(row.priceChangePercent);
+      }
+     }
+     if((fresh['btc']||fresh['eth'])&&sourcesUsed.indexOf('Binance')===-1){
+      sourcesUsed.push('Binance');
+      break;
+     }
+    }
+   }catch(_){}
+  }
+ }
+
+ if(!fresh['usd']&&fresh['usdt']){
+  fresh['usd']=fresh['usdt'];
+ }
+ if(fresh['xau-usd']&&fresh['usd']){
+  const derived18=Math.round(((fresh['xau-usd']*fresh['usd'])/31.1034768)*0.75);
+  if(!fresh['gold-18k'])fresh['gold-18k']=derived18;
+  if(!fresh['gold-24k'])fresh['gold-24k']=Math.round(derived18*(24/18));
+  if(!fresh['gold-mesghal'])fresh['gold-mesghal']=Math.round(derived18*4.3318);
+  if(!fresh['coin-emami'])fresh['coin-emami']=Math.round(derived18*10.95);
+  if(!fresh['coin-bahar-azadi'])fresh['coin-bahar-azadi']=Math.round(derived18*10.25);
+  if(!fresh['coin-half'])fresh['coin-half']=Math.round(derived18*5.65);
+  if(!fresh['coin-quarter'])fresh['coin-quarter']=Math.round(derived18*3.15);
+  if(!fresh['coin-gram'])fresh['coin-gram']=Math.round(derived18*1.48);
+  if(sourcesUsed.length&&sourcesUsed.indexOf('محاسباتی انس/دلار')===-1)sourcesUsed.push('محاسباتی انس/دلار');
+ }
+
+ if(!fresh['usdt']&&(fresh['usd']||(db.prices&&db.prices['usd']))){
+  fresh['usdt']=fresh['usd']||db.prices['usd'];
+ }
+
+ const cText=document.getElementById('connectionText');
+ const cDetail=document.getElementById('connectionDetail');
+
+ if(Object.keys(fresh).length>0){
+  db.prevPrices=Object.assign({},prevSnapshot,db.prices||{});
+  db.prices=Object.assign({},db.prices||{},fresh);
+  db.changes=Object.assign({},db.changes||{},changes);
+  db.priceUpdated=new Date().toISOString();
+  db.priceGenerated=generatedUtc;
+  db.priceStale=isStale;
+  db.priceSource=sourcesUsed.length?sourcesUsed.join(' + '):'آنلاین';
+  try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(_){}
+  renderPrices();
+  renderDashboard();
+  renderInventory();
+  if(cText)cText.textContent='متصل ('+db.priceSource+')';
+  if(cDetail)cDetail.textContent='دریافت موفق از '+db.priceSource+'. تعداد نرخ‌های دریافت‌شده: '+fmt(Object.keys(fresh).length)+'. '+(isStale?'هشدار: برخی نرخ‌ها قدیمی اعلام شده‌اند.':'وضعیت نرخ‌ها عادی است.');
+  if(manual)toast('قیمت‌ها و درصد تغییرات به‌روزرسانی شدند');
+  calculate();
+  convertCurrencyNow();
+ }else{
+  if(cText)cText.textContent='عدم اتصال';
+  if(cDetail)cDetail.textContent='دریافت قیمت از منابع آنلاین انجام نشد. اتصال اینترنت یا شبکه را بررسی کنید؛ آخرین قیمت‌های ذخیره‌شده حفظ شده‌اند.';
+  if(manual)toast('دریافت قیمت ناموفق بود؛ اتصال شبکه را بررسی کنید');
+  renderPrices();
+ }
+}
+
+fetchPrices(false);
+setInterval(function(){fetchPrices(false);},10*60*1000);
+
+function calcInventoryValue(item){
+ if(item.type==='currency'){
+  return (item.quantity||0)*(db.prices['usd']||0);
+ }
+ if(item.type==='coin'){
+  const unitPrice=db.prices[item.coinType||'coin-emami']||0;
+  return (item.quantity||0)*unitPrice;
+ }
+ const grams=(item.weightSot||0)/1000;
+ const base18=db.prices['gold-18k']||0;
+ const k=String(item.karat||'18');
+ let factor=1;
+ if(k==='750'||k==='18')factor=1;
+ else if(Number(k)>30)factor=Number(k)/750;
+ else if(Number(k)>0)factor=Number(k)/18;
+ return grams*base18*factor;
+}
+
+function renderDashboard(){
+ const sales=db.trades.filter(function(x){return x.side==='sell';}).reduce(function(a,x){return a+x.amount;},0);
+ const buys=db.trades.filter(function(x){return x.side==='buy';}).reduce(function(a,x){return a+x.amount;},0);
+ const stock=db.inventory.reduce(function(sum,item){return sum+calcInventoryValue(item);},0);
+ document.getElementById('dashStock').textContent=money(stock);
+ document.getElementById('dashSales').textContent=money(sales);
+ document.getElementById('dashBuys').textContent=money(buys);
+ document.getElementById('dashCustomers').textContent=fmt(db.customers.length);
+ const recent=db.trades.slice().reverse().slice(0,5);
+ document.getElementById('recentTrades').innerHTML=recent.length
+  ?'<div class="tablewrap"><table><thead><tr><th>نوع</th><th>شرح</th><th>مبلغ</th><th>تاریخ شمسی</th></tr></thead><tbody>'+recent.map(function(t){
+   return '<tr><td><span class="badge '+t.side+'">'+(t.side==='sell'?'فروش':'خرید')+'</span></td><td>'+esc(t.name||typeName(t.type))+'</td><td>'+money(t.amount)+'</td><td>'+dateFa(t.date)+'</td></tr>';
+  }).join('')+'</tbody></table></div>'
+  :'<div class="empty">هنوز معامله‌ای ثبت نشده است.</div>';
+}
+
+function renderTrades(){
+ const el=document.getElementById('tradeTable');
+ const q=enDigits(document.getElementById('tradeSearch').value).trim().toLowerCase();
+ const fSide=document.getElementById('tradeFilterSide').value;
+ const fType=document.getElementById('tradeFilterType').value;
+ const filtered=db.trades.slice().reverse().filter(function(t){
+  if(fSide!=='all'&&t.side!==fSide)return false;
+  if(fType!=='all'&&t.type!==fType)return false;
+  if(q){
+   const custObj=db.customers.find(function(c){return c.id===t.customerId;});
+   const cust=custObj?custObj.name:'';
+   const hay=(t.name+' '+t.note+' '+cust+' '+dateFa(t.date)).toLowerCase();
+   if(hay.indexOf(q)===-1)return false;
+  }
+  return true;
+ });
+ el.innerHTML=filtered.length
+  ?'<table><thead><tr><th>تاریخ شمسی</th><th>نوع</th><th>دسته</th><th>شرح</th><th>مشتری</th><th>وزن/تعداد</th><th>مبلغ</th><th>عملیات</th></tr></thead><tbody>'+filtered.map(function(t){
+   const custObj=db.customers.find(function(c){return c.id===t.customerId;});
+   const cust=custObj?custObj.name:'—';
+   return '<tr><td>'+dateFa(t.date)+'</td><td><span class="badge '+t.side+'">'+(t.side==='sell'?'فروش':'خرید')+'</span></td><td>'+typeName(t.type)+'</td><td>'+esc(t.name)+'</td><td>'+esc(cust)+'</td><td>'+weightLabel(t)+'</td><td>'+money(t.amount)+'</td><td style="display:flex;gap:5px"><button class="btn secondary sm" onclick="editTrade(''+t.id+'')">ویرایش</button><button class="btn danger sm" onclick="deleteTrade(''+t.id+'')">حذف</button></td></tr>';
+  }).join('')+'</tbody></table>'
+  :'<div class="empty">معامله‌ای مطابق جستجو یافت نشد.</div>';
+}
+
+function renderInventory(){
+ const el=document.getElementById('inventoryTable');
+ const q=enDigits(document.getElementById('invSearch').value).trim().toLowerCase();
+ const fType=document.getElementById('invFilterType').value;
+ const filtered=db.inventory.filter(function(i){
+  if(fType!=='all'&&i.type!==fType)return false;
+  if(q&&String(i.name||'').toLowerCase().indexOf(q)===-1)return false;
+  return true;
+ });
+ el.innerHTML=filtered.length
+  ?'<table><thead><tr><th>دسته</th><th>نام کالا</th><th>وزن/تعداد</th><th>عیار / نوع</th><th>ارزش روز</th><th>قیمت خرید</th><th>عملیات</th></tr></thead><tbody>'+filtered.map(function(i){
+   const liveVal=calcInventoryValue(i);
+   const spec=i.type==='currency'?'دلار آمریکا ($)':(i.type==='coin'?coinName(i.coinType||'coin-emami'):(i.karat||'—'));
+   return '<tr><td>'+typeName(i.type)+'</td><td>'+esc(i.name)+'</td><td>'+weightLabel(i)+'</td><td>'+esc(spec)+'</td><td class="goldtext">'+(liveVal?money(liveVal):'—')+'</td><td>'+(i.cost?money(i.cost):'—')+'</td><td style="display:flex;gap:5px"><button class="btn secondary sm" onclick="editInventory(''+i.id+'')">ویرایش</button><button class="btn danger sm" onclick="deleteInventory(''+i.id+'')">حذف</button></td></tr>';
+  }).join('')+'</tbody></table>'
+  :'<div class="empty">موجودی ثبت نشده است.</div>';
+}
+
+function renderCustomers(){
+ const el=document.getElementById('customerTable');
+ const select=document.getElementById('tradeCustomer');
+ const curSel=select.value;
+ select.innerHTML='<option value="">بدون انتخاب مشتری</option>'+db.customers.map(function(c){
+  return '<option value="'+c.id+'">'+esc(c.name)+'</option>';
+ }).join('');
+ select.value=curSel;
+ const q=enDigits(document.getElementById('custSearch').value).trim().toLowerCase();
+ const filtered=db.customers.filter(function(c){
+  return !q||(c.name+' '+(c.phone||'')+' '+(c.note||'')).toLowerCase().indexOf(q)>-1;
+ });
+ el.innerHTML=filtered.length
+  ?'<table><thead><tr><th>نام</th><th>تلفن</th><th>تعداد معامله</th><th>مانده خالص*</th><th>عملیات</th></tr></thead><tbody>'+filtered.map(function(c){
+   const ts=db.trades.filter(function(t){return t.customerId===c.id;});
+   const net=ts.reduce(function(a,t){return a+(t.side==='sell'?t.amount:-t.amount);},0);
+   return '<tr><td>'+esc(c.name)+'</td><td>'+esc(c.phone||'—')+'</td><td>'+fmt(ts.length)+'</td><td class="'+(net>0?'green':(net<0?'red':''))+'">'+money(net)+'</td><td style="display:flex;gap:5px"><button class="btn secondary sm" onclick="showCustomerHistory(''+c.id+'')">سوابق</button><button class="btn secondary sm" onclick="editCustomer(''+c.id+'')">ویرایش</button><button class="btn danger sm" onclick="deleteCustomer(''+c.id+'')">حذف</button></td></tr>';
+  }).join('')+'</tbody></table><p class="muted" style="font-size:10px">* مانده خالص صرفاً جمع فروش منهای خریدهای ثبت‌شده برای مشتری است.</p>'
+  :'<div class="empty">مشتری ثبت نشده است.</div>';
+}
+
+function renderReports(){
+ const sales=db.trades.filter(function(x){return x.side==='sell';}).reduce(function(a,x){return a+x.amount;},0);
+ const buys=db.trades.filter(function(x){return x.side==='buy';}).reduce(function(a,x){return a+x.amount;},0);
+ document.getElementById('reportCount').textContent=fmt(db.trades.length);
+ document.getElementById('reportSales').textContent=fmt(sales);
+ document.getElementById('reportBuys').textContent=fmt(buys);
+ document.getElementById('reportNet').textContent=fmt(sales-buys);
+ document.getElementById('reportSummary').innerHTML='تعداد مشتریان: <b>'+fmt(db.customers.length)+'</b><br>تعداد اقلام موجودی: <b>'+fmt(db.inventory.length)+'</b><br>ارزش خرید ثبت‌شده: <b>'+money(buys)+'</b><br>ارزش فروش ثبت‌شده: <b>'+money(sales)+'</b><br>خالص فروش منهای خرید: <b>'+money(sales-buys)+'</b>';
+}
+
+function renderAll(){
+ renderPrices();
+ renderTrades();
+ renderInventory();
+ renderCustomers();
+ renderDashboard();
+ renderReports();
+}
+
+const calcTitles={
+ jewelry:'محاسبه زیورآلات ساخته‌شده',
+ melted:'محاسبه طلای آب‌شده و مظنه',
+ used:'محاسبه طلای دست‌دوم',
+ coin:'محاسبه قیمت سکه',
+ currency:'محاسبه خرید و فروش دلار',
+ ounce:'محاسبه انس جهانی طلا',
+ crypto:'محاسبه ارز دیجیتال (BTC / ETH / USDT)'
+};
+
+function setCalcType(type){
+ document.getElementById('calcType').value=type;
+ Array.prototype.forEach.call(document.querySelectorAll('#calcTabs .tab'),function(t){
+  t.classList.toggle('active',t.dataset.ctype===type);
+ });
+ document.getElementById('calcTitle').textContent=calcTitles[type]||'محاسبه قیمت';
+ if(type==='currency'&&num(document.getElementById('calcWeight').value)===1)document.getElementById('calcWeight').value='100';
+ if(type==='ounce')document.getElementById('calcWeight').value='1';
+ if(type==='crypto')document.getElementById('calcWeight').value='1';
+ calcTypeChanged();
+}
+
+function quickCalcFromCard(type,sub){
+ go('calculator');
+ setCalcType(type);
+ document.getElementById('calcPrice').value='';
+ if(type==='crypto'){
+  document.getElementById('cryptoType').value=sub;
+  document.getElementById('calcWeight').value=sub==='usdt'?'100':'1';
+ }else if(type==='ounce'){
+  document.getElementById('calcWeight').value='1';
+ }else if(type==='currency'){
+  document.getElementById('calcWeight').value='100';
+ }else if(type==='coin'){
+  document.getElementById('coinType').value=sub;
+ }else{
+  if(sub==='mesghal'){
+   document.getElementById('calcKarat').value='18';
+   document.getElementById('calcUnit').value='mesghal';
+   document.getElementById('calcWeight').value='1';
+  }else{
+   document.getElementById('calcKarat').value=sub;
+   if(type==='melted'){
+    document.getElementById('calcUnit').value='g';
+    document.getElementById('calcWeight').value='1';
+   }
+  }
+ }
+ calcTypeChanged();
+ calculate();
+}
+
+function calcTypeChanged(){
+ const type=document.getElementById('calcType').value;
+ const coin=type==='coin';
+ const curr=type==='currency';
+ const oz=type==='ounce';
+ const cry=type==='crypto';
+ document.getElementById('coinWrap').style.display=coin?'grid':'none';
+ document.getElementById('cryptoWrap').style.display=cry?'grid':'none';
+ document.getElementById('karatWrap').style.display=(coin||curr||oz||cry)?'none':'grid';
+ document.getElementById('customKaratWrap').style.display=(document.getElementById('calcKarat').value==='custom'&&!coin&&!curr&&!oz&&!cry)?'grid':'none';
+ document.getElementById('priceWrap').style.display=(coin||cry)?'none':'grid';
+ document.getElementById('priceLbl').textContent=oz?'نرخ هر انس جهانی (دلار)':(curr?'نرخ هر دلار (تومان)':'قیمت پایه هر گرم (تومان)');
+ document.getElementById('wageWrap').style.display=type==='jewelry'?'grid':'none';
+ document.getElementById('profitWrap').style.display=(coin||curr||oz||cry||type==='melted')?'none':'grid';
+ document.getElementById('taxWrap').style.display=type==='jewelry'?'grid':'none';
+ document.getElementById('unitWrap').style.display=(coin||curr||oz||cry)?'none':'grid';
+ document.getElementById('weightPresets').style.display=(coin||curr||oz||cry)?'none':'flex';
+ document.getElementById('weightLbl').textContent=cry?'مقدار / تعداد واحد':(oz?'تعداد انس جهانی':(curr?'مقدار دلار ($)':(coin?'تعداد سکه (قطعه)':'وزن طلا')));
+ const uEl=document.getElementById('calcUnit');
+ if(curr)uEl.value='usd';
+ else if(oz)uEl.value='oz';
+ else if(cry)uEl.value='piece';
+ else if(coin)uEl.value='piece';
+ else if(['piece','usd','oz'].indexOf(uEl.value)>-1)uEl.value=db.settings.unit||'g';
+ calculate();
+}
+
+function setCalcWeight(w){
+ document.getElementById('calcWeight').value=String(w);
+ if(w===4.608)document.getElementById('calcUnit').value='g';
+ calculate();
+}
+
+function setFieldVal(id,val){
+ document.getElementById(id).value=String(val);
+ calculate();
+}
+
+function resetCalcPrice(){
+ document.getElementById('calcPrice').value='';
+ calculate();
+ toast('نرخ آنلاین اعمال شد');
+}
+
+function karatFactor(){
+ const k=document.getElementById('calcKarat').value;
+ if(k==='custom'){
+  const cv=num(document.getElementById('customKarat').value);
+  return cv>0?cv/750:1;
+ }
+ if(k==='750'||k==='18')return 1;
+ return (Number(k)||18)/18;
+}
+
+function currentPrice(){
+ const type=document.getElementById('calcType').value;
+ if(type==='coin')return Number(db.prices[document.getElementById('coinType').value]||0);
+ const manual=num(document.getElementById('calcPrice').value);
+ if(manual>0)return manual;
+ if(type==='ounce')return Number(db.prices['xau-usd']||0);
+ if(type==='currency')return Number(db.prices['usd']||0);
+ return (db.prices['gold-18k']||0)*karatFactor();
+}
+
+function calculate(){
+ const type=document.getElementById('calcType').value;
+ const w=Math.max(0,num(document.getElementById('calcWeight').value));
+ const u=document.getElementById('calcUnit').value;
+ const price=currentPrice();
+ let base=0,detail='',total=0;
+ const hint=document.getElementById('weightEquivHint');
+
+ if(type==='crypto'){
+  const cid=document.getElementById('cryptoType').value;
+  const tomanRate=Number(db.prices['usdt']||db.prices['usd']||0);
+  if(cid==='usdt'){
+   const uRate=Number(db.prices['usdt']||db.prices['usd']||0);
+   total=w*uRate;
+   hint.textContent='';
+   document.getElementById('calcResult').textContent=money(total);
+   document.getElementById('calcBreakdown').textContent='مقدار: '+fmt(w,2)+' تتر · نرخ تتر: '+money(uRate);
+   document.getElementById('bdBase').textContent=money(total);
+   document.getElementById('bdWage').textContent='—';
+   document.getElementById('bdProfit').textContent='—';
+   document.getElementById('bdTax').textContent='—';
+   return total;
+  }else{
+   const usdP=Number(db.prices[cid]||0);
+   const usdSum=w*usdP;
+   total=usdSum*tomanRate;
+   hint.textContent='$'+fmt(usdSum,2);
+   document.getElementById('calcResult').textContent=tomanRate?money(total):('$'+fmt(usdSum,2));
+   document.getElementById('calcBreakdown').textContent='مقدار: '+fmt(w,4)+' '+cid.toUpperCase()+' · نرخ دلاری: $'+fmt(usdP,2)+(tomanRate?(' · نرخ تتر/دلار: '+fmt(tomanRate)+' تومان'):'');
+   document.getElementById('bdBase').textContent='$'+fmt(usdSum,2);
+   document.getElementById('bdWage').textContent='—';
+   document.getElementById('bdProfit').textContent='—';
+   document.getElementById('bdTax').textContent='—';
+   return total;
+  }
+ }
+
+ if(type==='ounce'){
+  const usdRate=Number(db.prices['usd']||0);
+  const usdTotal=price*w;
+  total=usdTotal*usdRate;
+  base=usdTotal;
+  detail='مقدار: '+fmt(w,3)+' انس · نرخ انس: $'+fmt(price,2)+(usdRate?(' · دلار: '+fmt(usdRate)+' تومان'):'');
+  hint.textContent='('+fmt(w*31.1035,2)+' گرم)';
+  document.getElementById('calcResult').textContent=usdRate?money(total):('$'+fmt(usdTotal,2));
+  document.getElementById('calcBreakdown').textContent=detail;
+  document.getElementById('bdBase').textContent='$'+fmt(usdTotal,2);
+  document.getElementById('bdWage').textContent='—';
+  document.getElementById('bdProfit').textContent='—';
+  document.getElementById('bdTax').textContent='—';
+  return total;
+ }
+
+ if(type==='currency'){
+  base=price*w;
+  detail='مقدار: '+fmt(w,2)+' دلار · فی هر دلار: '+money(price);
+  hint.textContent='';
+ }else if(type==='coin'){
+  base=price*w;
+  detail='تعداد: '+fmt(w,2)+' قطعه · فی هر سکه: '+money(price);
+  hint.textContent='';
+ }else{
+  const sot=weightToSot(w,u);
+  const grams=sot/1000;
+  base=grams*price;
+  detail='وزن معادل: '+fmt(grams,3)+' گرم ('+fmt(sot)+' سوت) · نرخ هر گرم: '+money(price);
+  hint.textContent=u==='g'?('('+fmt(sot)+' سوت)'):('('+fmt(grams,3)+' گرم)');
+ }
+
+ const wage=type==='jewelry'?Math.max(0,num(document.getElementById('calcWage').value)):0;
+ const profit=(type==='jewelry'||type==='used')?Math.max(0,num(document.getElementById('calcProfit').value)):0;
+ const tax=type==='jewelry'?Math.max(0,num(document.getElementById('calcTax').value)):0;
+ const wageAmt=base*wage/100;
+ const profitAmt=(base+wageAmt)*profit/100;
+ const taxAmt=(wageAmt+profitAmt)*tax/100;
+ total=base+wageAmt+profitAmt+taxAmt;
+
+ document.getElementById('calcResult').textContent=money(total);
+ document.getElementById('calcBreakdown').textContent=detail;
+ document.getElementById('bdBase').textContent=money(base);
+ document.getElementById('bdWage').textContent=money(wageAmt);
+ document.getElementById('bdProfit').textContent=money(profitAmt);
+ document.getElementById('bdTax').textContent=money(taxAmt);
+ return total;
+}
+
+function clearCalc(){
+ document.getElementById('calcWeight').value='1';
+ document.getElementById('calcPrice').value='';
+ document.getElementById('calcNote').value='';
+ document.getElementById('calcWage').value=String(coalesce(db.settings.wage,12));
+ document.getElementById('calcProfit').value=String(coalesce(db.settings.profit,7));
+ document.getElementById('calcTax').value=String(coalesce(db.settings.tax,9));
+ calculate();
+}
+
+function copyCalcResult(){
+ const res=document.getElementById('calcResult').textContent;
+ const brk=document.getElementById('calcBreakdown').textContent;
+ const note=document.getElementById('calcNote').value;
+ const txt='حساب‌یار طلا
+'+(note?note+'
+':'')+brk+'
+مبلغ نهایی: '+res;
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(function(){toast('خلاصه محاسبه کپی شد');}).catch(function(){toast('امکان کپی خودکار نبود');});
+ }else{
+  toast('امکان کپی خودکار در این محیط نیست');
+ }
+}
+
+function sendCalcToTrade(side){
+ const tradeSide=side||'sell';
+ const total=calculate();
+ const type=document.getElementById('calcType').value;
+ clearTradeForm();
+ document.getElementById('tradeSide').value=tradeSide;
+ document.getElementById('tradeType').value=type;
+ const autoName=type==='currency'?'دلار آمریکا':(type==='coin'?coinName(document.getElementById('coinType').value):typeName(type));
+ document.getElementById('tradeName').value=document.getElementById('calcNote').value||autoName;
+ document.getElementById('tradeWeight').value=document.getElementById('calcWeight').value;
+ document.getElementById('tradeUnit').value=type==='currency'?'usd':(type==='coin'?'piece':document.getElementById('calcUnit').value);
+ document.getElementById('tradeKarat').value=(type==='coin'||type==='currency')?'other':(document.getElementById('calcKarat').value==='custom'?'18':document.getElementById('calcKarat').value);
+ document.getElementById('tradeAmount').value=String(Math.round(total));
+ setTradeJalaliToday();
+ go('transactions');
+ toast('اطلاعات به فرم معامله منتقل شد');
+}
+
+['calcType','calcKarat','customKarat','coinType','cryptoType','calcWeight','calcUnit','calcPrice','calcWage','calcProfit','calcTax'].forEach(function(id){
+ const el=document.getElementById(id);
+ if(el){
+  el.addEventListener('input',function(){
+   if(id==='calcKarat')calcTypeChanged();
+   else calculate();
+  });
+ }
+});
+
+function convertWeightNow(){
+ const v=num(document.getElementById('convertWeight').value);
+ const u=document.getElementById('convertUnit').value;
+ const sot=weightToSot(v,u);
+ document.getElementById('convertResult').textContent=fmt(sot/1000,3)+' گرم  =  '+fmt(sot)+' سوت  =  '+fmt(sot/4608,3)+' مثقال  =  '+fmt(sot/31103.4768,4)+' انس';
+}
+
+function convertCurrencyNow(){
+ const amt=num(document.getElementById('convertCurrencyAmt').value);
+ const dir=document.getElementById('convertCurrencyDir').value;
+ const rate=Number(db.prices['usd']||0);
+ const resEl=document.getElementById('convertCurrencyResult');
+ if(!rate){resEl.textContent='نرخ دلار دریافت نشده است';return;}
+ if(dir==='usd2toman')resEl.textContent=fmt(amt,2)+' دلار  =  '+money(amt*rate);
+ else resEl.textContent=money(amt)+'  =  '+fmt(amt/rate,2)+' دلار';
+}
+
+function onTradeTypeChange(){
+ const t=document.getElementById('tradeType').value;
+ if(t==='currency'){
+  document.getElementById('tradeUnit').value='usd';
+  document.getElementById('tradeKarat').value='other';
+ }else if(t==='coin'){
+  document.getElementById('tradeUnit').value='piece';
+  document.getElementById('tradeKarat').value='other';
+ }else if(document.getElementById('tradeUnit').value==='piece'||document.getElementById('tradeUnit').value==='usd'){
+  document.getElementById('tradeUnit').value=db.settings.unit||'g';
+  document.getElementById('tradeKarat').value='18';
+ }
+}
+
+function clearTradeForm(){
+ document.getElementById('tradeEditId').value='';
+ document.getElementById('tradeFormTitle').textContent='ثبت معامله جدید';
+ document.getElementById('tradeSubmitBtn').textContent='ذخیره معامله';
+ ['tradeName','tradeAmount','tradeNote'].forEach(function(id){document.getElementById(id).value='';});
+ document.getElementById('tradeWeight').value='1';
+ document.getElementById('tradeUnit').value=db.settings.unit||'g';
+ document.getElementById('tradeCustomer').value='';
+ setTradeJalaliToday();
+}
+
+function saveTrade(){
+ const editId=document.getElementById('tradeEditId').value;
+ const side=document.getElementById('tradeSide').value;
+ const type=document.getElementById('tradeType').value;
+ const unit=document.getElementById('tradeUnit').value;
+ const w=num(document.getElementById('tradeWeight').value);
+ const amount=num(document.getElementById('tradeAmount').value);
+ if(!amount||!w){toast('وزن/تعداد و مبلغ را وارد کنید');return;}
+ const rec={
+  id:editId||(crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())),
+  side:side,
+  type:type,
+  name:document.getElementById('tradeName').value||typeName(type),
+  unit:unit,
+  weightSot:(unit==='piece'||unit==='usd')?0:weightToSot(w,unit),
+  quantity:(unit==='piece'||unit==='usd')?w:0,
+  karat:document.getElementById('tradeKarat').value,
+  amount:amount,
+  customerId:document.getElementById('tradeCustomer').value,
+  date:getTradeJalaliValue(),
+  note:document.getElementById('tradeNote').value
+ };
+ if(editId){
+  const idx=db.trades.findIndex(function(x){return x.id===editId;});
+  if(idx>-1)db.trades[idx]=rec;
+  toast('معامله ویرایش شد');
+ }else{
+  db.trades.push(rec);
+  toast('معامله با تاریخ شمسی ثبت شد');
+ }
+ saveDB();
+ clearTradeForm();
+}
+
+function editTrade(id){
+ const t=db.trades.find(function(x){return x.id===id;});
+ if(!t)return;
+ document.getElementById('tradeEditId').value=t.id;
+ document.getElementById('tradeFormTitle').textContent='ویرایش معامله';
+ document.getElementById('tradeSubmitBtn').textContent='به‌روزرسانی معامله';
+ document.getElementById('tradeSide').value=t.side;
+ document.getElementById('tradeType').value=t.type;
+ document.getElementById('tradeName').value=t.name||'';
+ document.getElementById('tradeCustomer').value=t.customerId||'';
+ document.getElementById('tradeUnit').value=t.unit||'g';
+ if(t.unit==='piece'||t.unit==='usd')document.getElementById('tradeWeight').value=String(t.quantity||1);
+ else if(t.unit==='sot')document.getElementById('tradeWeight').value=String(t.weightSot||0);
+ else if(t.unit==='mesghal')document.getElementById('tradeWeight').value=String((t.weightSot||0)/4608);
+ else if(t.unit==='kg')document.getElementById('tradeWeight').value=String((t.weightSot||0)/1000000);
+ else document.getElementById('tradeWeight').value=String((t.weightSot||0)/1000);
+ document.getElementById('tradeKarat').value=t.karat||'18';
+ document.getElementById('tradeAmount').value=String(t.amount||'');
+ setTradeJalaliDate(t.date);
+ document.getElementById('tradeNote').value=t.note||'';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function deleteTrade(id){
+ if(confirm('این معامله حذف شود؟')){
+  db.trades=db.trades.filter(function(x){return x.id!==id;});
+  saveDB();
+  toast('معامله حذف شد');
+ }
+}
+
+function onInvTypeChange(){
+ const t=document.getElementById('invType').value;
+ const isCoin=t==='coin';
+ const isCurr=t==='currency';
+ document.getElementById('invCoinWrap').style.display=isCoin?'grid':'none';
+ document.getElementById('invKaratWrap').style.display=(isCoin||isCurr)?'none':'grid';
+ document.getElementById('invUnit').value=isCurr?'usd':(isCoin?'piece':(db.settings.unit||'g'));
+}
+
+function clearInvForm(){
+ document.getElementById('invEditId').value='';
+ document.getElementById('invFormTitle').textContent='افزودن به موجودی';
+ document.getElementById('invSubmitBtn').textContent='افزودن موجودی';
+ document.getElementById('invName').value='';
+ document.getElementById('invCost').value='';
+ document.getElementById('invWeight').value='1';
+ onInvTypeChange();
+}
+
+function saveInventory(){
+ const editId=document.getElementById('invEditId').value;
+ const type=document.getElementById('invType').value;
+ const unit=document.getElementById('invUnit').value;
+ const w=num(document.getElementById('invWeight').value);
+ if(!w){toast('وزن یا تعداد را وارد کنید');return;}
+ const rec={
+  id:editId||String(Date.now()),
+  type:type,
+  coinType:type==='coin'?document.getElementById('invCoinType').value:null,
+  name:document.getElementById('invName').value||(type==='currency'?'دلار آمریکا':(type==='coin'?coinName(document.getElementById('invCoinType').value):typeName(type))),
+  unit:unit,
+  weightSot:(unit==='piece'||unit==='usd')?0:weightToSot(w,unit),
+  quantity:(unit==='piece'||unit==='usd')?w:0,
+  karat:(type==='coin'||type==='currency')?'other':document.getElementById('invKarat').value,
+  cost:num(document.getElementById('invCost').value)
+ };
+ if(editId){
+  const idx=db.inventory.findIndex(function(x){return x.id===editId;});
+  if(idx>-1)db.inventory[idx]=rec;
+  toast('موجودی ویرایش شد');
+ }else{
+  db.inventory.push(rec);
+  toast('موجودی اضافه شد');
+ }
+ saveDB();
+ clearInvForm();
+}
+
+function editInventory(id){
+ const i=db.inventory.find(function(x){return x.id===id;});
+ if(!i)return;
+ document.getElementById('invEditId').value=i.id;
+ document.getElementById('invFormTitle').textContent='ویرایش موجودی';
+ document.getElementById('invSubmitBtn').textContent='به‌روزرسانی موجودی';
+ document.getElementById('invType').value=i.type;
+ onInvTypeChange();
+ if(i.type==='coin'&&i.coinType)document.getElementById('invCoinType').value=i.coinType;
+ document.getElementById('invName').value=i.name||'';
+ document.getElementById('invUnit').value=i.unit||'g';
+ if(i.unit==='piece'||i.unit==='usd')document.getElementById('invWeight').value=String(i.quantity||1);
+ else if(i.unit==='sot')document.getElementById('invWeight').value=String(i.weightSot||0);
+ else if(i.unit==='mesghal')document.getElementById('invWeight').value=String((i.weightSot||0)/4608);
+ else if(i.unit==='kg')document.getElementById('invWeight').value=String((i.weightSot||0)/1000000);
+ else document.getElementById('invWeight').value=String((i.weightSot||0)/1000);
+ document.getElementById('invKarat').value=i.karat||'18';
+ document.getElementById('invCost').value=i.cost?String(i.cost):'';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function deleteInventory(id){
+ if(confirm('این قلم موجودی حذف شود؟')){
+  db.inventory=db.inventory.filter(function(x){return x.id!==id;});
+  saveDB();
+  toast('موجودی حذف شد');
+ }
+}
+
+function clearCustomerForm(){
+ document.getElementById('custEditId').value='';
+ document.getElementById('custFormTitle').textContent='ثبت مشتری جدید';
+ document.getElementById('custSubmitBtn').textContent='ذخیره مشتری';
+ ['customerName','customerPhone','customerNote'].forEach(function(id){document.getElementById(id).value='';});
+}
+
+function saveCustomer(){
+ const editId=document.getElementById('custEditId').value;
+ const name=document.getElementById('customerName').value.trim();
+ if(!name){toast('نام مشتری را وارد کنید');return;}
+ const rec={
+  id:editId||String(Date.now()),
+  name:name,
+  phone:document.getElementById('customerPhone').value,
+  note:document.getElementById('customerNote').value
+ };
+ if(editId){
+  const idx=db.customers.findIndex(function(x){return x.id===editId;});
+  if(idx>-1)db.customers[idx]=rec;
+  toast('اطلاعات مشتری ویرایش شد');
+ }else{
+  db.customers.push(rec);
+  toast('مشتری ذخیره شد');
+ }
+ saveDB();
+ clearCustomerForm();
+}
+
+function editCustomer(id){
+ const c=db.customers.find(function(x){return x.id===id;});
+ if(!c)return;
+ document.getElementById('custEditId').value=c.id;
+ document.getElementById('custFormTitle').textContent='ویرایش مشتری';
+ document.getElementById('custSubmitBtn').textContent='به‌روزرسانی مشتری';
+ document.getElementById('customerName').value=c.name||'';
+ document.getElementById('customerPhone').value=c.phone||'';
+ document.getElementById('customerNote').value=c.note||'';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function deleteCustomer(id){
+ if(db.trades.some(function(t){return t.customerId===id;})){
+  toast('ابتدا معاملات مرتبط با مشتری را تعیین تکلیف کنید');
+  return;
+ }
+ if(confirm('مشتری حذف شود؟')){
+  db.customers=db.customers.filter(function(x){return x.id!==id;});
+  saveDB();
+  toast('مشتری حذف شد');
+ }
+}
+
+function showCustomerHistory(id){
+ const c=db.customers.find(function(x){return x.id===id;});
+ if(!c)return;
+ const ts=db.trades.filter(function(t){return t.customerId===id;}).slice().reverse();
+ document.getElementById('custModalTitle').textContent='سوابق معاملات: '+c.name;
+ document.getElementById('custModalBody').innerHTML=ts.length
+  ?'<div class="tablewrap"><table><thead><tr><th>تاریخ شمسی</th><th>نوع</th><th>شرح</th><th>وزن/تعداد</th><th>مبلغ</th></tr></thead><tbody>'+ts.map(function(t){
+   return '<tr><td>'+dateFa(t.date)+'</td><td><span class="badge '+t.side+'">'+(t.side==='sell'?'فروش':'خرید')+'</span></td><td>'+esc(t.name)+'</td><td>'+weightLabel(t)+'</td><td>'+money(t.amount)+'</td></tr>';
+  }).join('')+'</tbody></table></div>'
+  :'<div class="empty">معامله‌ای برای این مشتری ثبت نشده است.</div>';
+ document.getElementById('custModal').classList.add('open');
+}
+
+function closeCustModal(){
+ document.getElementById('custModal').classList.remove('open');
+}
+
+function applySettingsToForms(){
+ const u=db.settings.unit||'g';
+ document.getElementById('calcUnit').value=u;
+ document.getElementById('tradeUnit').value=u;
+ document.getElementById('invUnit').value=u;
+ document.getElementById('calcTax').value=String(coalesce(db.settings.tax,9));
+ document.getElementById('calcWage').value=String(coalesce(db.settings.wage,12));
+ document.getElementById('calcProfit').value=String(coalesce(db.settings.profit,7));
+ document.getElementById('settingTax').value=String(coalesce(db.settings.tax,9));
+ document.getElementById('settingUnit').value=u;
+ document.getElementById('settingWage').value=String(coalesce(db.settings.wage,12));
+ document.getElementById('settingProfit').value=String(coalesce(db.settings.profit,7));
+}
+
+function saveSettings(){
+ db.settings.tax=num(document.getElementById('settingTax').value);
+ db.settings.unit=document.getElementById('settingUnit').value;
+ db.settings.wage=num(document.getElementById('settingWage').value);
+ db.settings.profit=num(document.getElementById('settingProfit').value);
+ applySettingsToForms();
+ try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(_){}
+ calculate();
+ toast('تنظیمات ذخیره و در فرم‌ها اعمال شد');
+}
+
+function backupData(){
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='hesabyar-gold-backup-'+nowIran().replace(/\//g,'-')+'.json';
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function restoreData(e){
+ const f=e.target.files[0];
+ if(!f)return;
+ const reader=new FileReader();
+ reader.onload=function(){
+  try{
+   const x=JSON.parse(reader.result);
+   if(!x||!Array.isArray(x.trades)||!Array.isArray(x.inventory)||!Array.isArray(x.customers)){
+    throw new Error('ساختار فایل نامعتبر است');
+   }
+   db=Object.assign({},defaultDB,x,{
+    settings:Object.assign({},defaultDB.settings,x.settings||{})
+   });
+   try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(_){}
+   applySettingsToForms();
+   renderAll();
+   toast('اطلاعات بازیابی شد');
+  }catch(_){
+   toast('فایل پشتیبان معتبر نیست');
+  }
+ };
+ reader.readAsText(f);
+}
+
+function clearAllData(){
+ if(confirm('تمام معاملات، مشتریان و موجودی این دستگاه حذف شود؟ این کار برگشت‌پذیر نیست.')){
+  db=structuredCopy(defaultDB);
+  try{localStorage.setItem(DBKEY,JSON.stringify(db));}catch(_){}
+  applySettingsToForms();
+  renderAll();
+  toast('اطلاعات حذف شد');
+ }
+}
+
+function exportCSV(){
+ const rows=[
+  ['date_jalali','side','type','name','weight','unit','amount','customer'],
+  ...db.trades.map(function(t){
+   const custObj=db.customers.find(function(c){return c.id===t.customerId;});
+   return [
+    dateFa(t.date),
+    t.side,
+    t.type,
+    t.name,
+    (t.unit==='piece'||t.unit==='usd')?t.quantity:(t.weightSot/1000),
+    t.unit,
+    t.amount,
+    custObj?custObj.name:''
+   ];
+  })
+ ];
+ const csv='﻿'+rows.map(function(r){
+  return r.map(function(x){return '"'+String(coalesce(x,'')).replace(/"/g,'""')+'"';}).join(',');
+ }).join('
+');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='hesabyar-transactions.csv';
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function toast(msg){
+ let t=document.getElementById('toast');
+ if(!t){
+  t=document.createElement('div');
+  t.id='toast';
+  t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#242832;border:1px solid #8a6c34;color:#f4e3b4;padding:11px 16px;border-radius:12px;z-index:20;font-size:12px;box-shadow:0 8px 30px #0008';
+  document.body.appendChild(t);
+ }
+ t.textContent=msg;
+ t.style.display='block';
+ clearTimeout(window.__toastTimer);
+ window.__toastTimer=setTimeout(function(){t.style.display='none';},2800);
+}
+
+initJalaliPicker();
+applySettingsToForms();
+renderAll();
+calcTypeChanged();
+convertWeightNow();
+convertCurrencyNow();
+
+window.fetchPrices = fetchPrices;
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
