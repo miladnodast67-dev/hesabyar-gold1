@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgRadial" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2a200e"/>
+      <stop offset="55%" stop-color="#111318"/>
+      <stop offset="100%" stop-color="#07080b"/>
+    </radialGradient>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff2c4"/>
+      <stop offset="35%" stop-color="#e3ba60"/>
+      <stop offset="75%" stop-color="#b58024"/>
+      <stop offset="100%" stop-color="#784f0f"/>
+    </linearGradient>
+    <linearGradient id="calcBody" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#242730"/>
+      <stop offset="50%" stop-color="#151820"/>
+      <stop offset="100%" stop-color="#0c0e13"/>
+    </linearGradient>
+    <linearGradient id="screenGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#36280d"/>
+      <stop offset="100%" stop-color="#171207"/>
+    </linearGradient>
+    <linearGradient id="goldKey" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe9a8"/>
+      <stop offset="55%" stop-color="#dca949"/>
+      <stop offset="100%" stop-color="#9e6d1a"/>
+    </linearGradient>
+    <linearGradient id="darkKey" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c313d"/>
+      <stop offset="100%" stop-color="#191c24"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bgRadial)" stroke="url(#goldRim)" stroke-width="6"/>
+  <rect x="30" y="30" width="452" height="452" rx="104" fill="none" stroke="#d8b15b" stroke-opacity="0.24" stroke-width="2"/>
+  <path d="M 102 108 L 106 119 L 117 123 L 106 127 L 102 138 L 98 127 L 87 123 L 98 119 Z" fill="#ffe8a3" opacity="0.9"/>
+  <path d="M 412 118 L 415 126 L 423 129 L 415 132 L 412 140 L 409 132 L 401 129 L 409 126 Z" fill="#f2d58c" opacity="0.75"/>
+  <rect x="132" y="96" width="248" height="340" rx="44" fill="#000000" opacity="0.55"/>
+  <rect x="128" y="84" width="256" height="340" rx="42" fill="url(#calcBody)" stroke="url(#goldRim)" stroke-width="4.5"/>
+  <rect x="154" y="112" width="204" height="74" rx="18" fill="url(#screenGold)" stroke="url(#goldRim)" stroke-width="2.5"/>
+  <text x="340" y="136" text-anchor="end" font-family="Vazirmatn, Tahoma, sans-serif" font-size="14" font-weight="700" fill="#d8b15b" letter-spacing="1">18K · 750</text>
+  <text x="172" y="136" text-anchor="start" font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="700" fill="#51c69a">+2.4%</text>
+  <text x="340" y="172" text-anchor="end" font-family="Vazirmatn, Tahoma, sans-serif" font-size="28" font-weight="900" fill="#fff0bd" letter-spacing="1">24,850,000</text>
+  <rect x="154" y="206" width="44" height="42" rx="12" fill="url(#darkKey)" stroke="#3e4556" stroke-width="1.5"/>
+  <text x="176" y="234" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800" fill="#f4f1e9">7</text>
+  <rect x="207" y="206" width="44" height="42" rx="12" fill="url(#darkKey)" stroke="#3e4556" stroke-width="1.5"/>
+  <text x="229" y="234" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800" fill="#f4f1e9">8</text>
+  <rect x="260" y="206" width="44" height="42" rx="12" fill="url(#darkKey)" stroke="#3e4556" stroke-width="1.5"/>
+  <text x="282" y="234" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800" fill="#f4f1e9">9</text>
+  <rect x="313" y="206" width="45" height="42" rx="12" fill="url(#goldKey)" stroke="#fff0bd" stroke-width="1.5"/>
+  <text x="335.5" y="234" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="21" font-weight="900" fill="#191306">×</text>
+  <rect x="154" y="258" width="44" height="42" rx="12" fill="url(#darkKey)" stroke="#3e4556" stroke-width="1.5"/>
+  <text x="176" y="286" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800" fill="#f4f1e9">4</text>
+  <rect x="207" y="258" width="44" height="42" rx="12" fill="url(#darkKey)" stroke="#3e4556" stroke-width="1.5"/>
+  <text x="229" y="286" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800" fill="#f4f1e9">5</text>
+  <rect x="260" y="258" width="44" height="42" rx="12" fill="url(#darkKey)" stroke="#3e4556" stroke-width="1.5"/>
+  <text x="282" y="286" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800" fill="#f4f1e9">6</text>
+  <rect x="313" y="258" width="45" height="42" rx="12" fill="url(#goldKey)" stroke="#fff0bd" stroke-width="1.5"/>
+  <text x="335.5" y="286" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="21" font-weight="900" fill="#191306">+</text>
+  <rect x="154" y="310" width="44" height="42" rx="12" fill="url(#darkKey)" stroke="#3e4556" stroke-width="1.5"/>
+  <text x="176" y="338" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800" fill="#f4f1e9">1</text>
+  <rect x="207" y="310" width="44" height="42" rx="12" fill="url(#darkKey)" stroke="#3e4556" stroke-width="1.5"/>
+  <text x="229" y="338" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800" fill="#f4f1e9">2</text>
+  <rect x="260" y="310" width="44" height="42" rx="12" fill="url(#darkKey)" stroke="#3e4556" stroke-width="1.5"/>
+  <text x="282" y="338" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800" fill="#f4f1e9">3</text>
+  <rect x="313" y="310" width="45" height="42" rx="12" fill="url(#goldKey)" stroke="#fff0bd" stroke-width="1.5"/>
+  <text x="335.5" y="338" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="900" fill="#191306">%</text>
+  <rect x="154" y="362" width="97" height="42" rx="12" fill="url(#darkKey)" stroke="#3e4556" stroke-width="1.5"/>
+  <text x="202.5" y="390" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="800" fill="#f4f1e9">0</text>
+  <rect x="260" y="362" width="98" height="42" rx="12" fill="url(#goldKey)" stroke="#fff3c7" stroke-width="2"/>
+  <text x="309" y="391" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="24" font-weight="900" fill="#181205">=</text>
+</svg>
